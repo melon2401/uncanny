@@ -47,6 +47,16 @@ class SlopSelectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"path does not match"):
             prepare(records)
 
+    def test_resolution_matching_balances_each_native_size_bucket(self):
+        from collections import Counter
+        records=fixture()
+        for i,r in enumerate(records):
+            r.update(width=str([240,480,1080][i%3]),height="1920")
+        result=prepare(records,match_resolution=True)
+        counts=Counter((r["split"],r["source"],r["resolution_bucket"],r["label"]) for r in result["rows"])
+        for split,platform,bucket,label in counts:
+            self.assertEqual(counts[(split,platform,bucket,"real")],counts[(split,platform,bucket,"ai")])
+
 
 if __name__=="__main__":
     unittest.main()

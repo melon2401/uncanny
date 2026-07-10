@@ -32,7 +32,7 @@ def creator_balanced(rows):
             if i < len(creators[c])]
 
 
-def prepare(records):
+def prepare(records, match_resolution=False):
     creators, handles, hashes, paths = {}, {}, {}, set()
     cells = defaultdict(list)
     excluded = Counter()
@@ -73,13 +73,25 @@ def prepare(records):
             excluded["duplicate_file"] += 1
             continue
         hashes[sha] = (split,label)
-        cells[(split,platform,label)].append(dict(file=str(path),group=creator,split=split,
-                                                 label=label,source=platform,sha256=sha,bytes=size))
+        item=dict(file=str(path),group=creator,split=split,label=label,source=platform,sha256=sha,bytes=size)
+        if match_resolution:
+            short_side=min(int(record["width"]),int(record["height"]))
+            if short_side<=0:raise ValueError("Missing/invalid resolution metadata")
+            item["resolution_bucket"]=0 if short_side<360 else 1 if short_side<720 else 2
+        cells[(split,platform,label)].append(item)
     selected = []
     for split,quota in QUOTAS.items():
         for platform in ("instagram","tiktok"):
             real = creator_balanced(cells[(split,platform,"real")])
             ai = creator_balanced(cells[(split,platform,"ai")])
+            if match_resolution:
+                pairs=[]
+                buckets={b:list(zip([r for r in real if r["resolution_bucket"]==b],
+                                    [r for r in ai if r["resolution_bucket"]==b])) for b in range(3)}
+                for i in range(max((len(v) for v in buckets.values()),default=0)):
+                    for b in range(3):
+                        if i<len(buckets[b]):pairs.append(buckets[b][i])
+                real=[pair[0] for pair in pairs];ai=[pair[1] for pair in pairs]
             count = min(quota,len(real),len(ai))
             if not count:
                 raise ValueError(f"No balanced eligible videos for {split}/{platform}")
@@ -88,6 +100,7 @@ def prepare(records):
                    exclusions=dict(excluded), counts=dict(Counter(f"{r['split']}/{r['source']}/{r['label']}" for r in selected)),
                    creator_groups={s:len({r["group"] for r in selected if r["split"]==s}) for s in QUOTAS})
     return dict(dataset="matybohacek/slop", selection="original-provenance-known-creators-v1",
+                match_resolution=match_resolution,
                 status="metadata_selection_only_requires_real_data_audit_before_training",
                 summary=summary, rows=selected)
 

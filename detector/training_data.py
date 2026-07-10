@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "faridlab/deepaction_v1"
 REVISION = "476932c3369424ca59dc1f8fb758cb3c13fe63fe"
+SLOP_REPO = "matybohacek/slop"
+SLOP_REVISION = "da3622290e616ba9ee53b623d3bf472b6571d66c"
 SOURCES = ("Pexels", "BDAnimateDiffLightning", "CogVideoX5B", "RunwayML",
            "StableDiffusion", "VideoPoet", "Veo")
 DEFAULT = ROOT / ".models/training/deepaction-v1/plan.json"
@@ -47,7 +49,7 @@ def select(files):
 
 
 def validate(plan):
-    if plan["dataset"] != REPO or plan["revision"] != REVISION:
+    if (plan["dataset"],plan["revision"]) not in ((REPO,REVISION),(SLOP_REPO,SLOP_REVISION)):
         raise ValueError("Unexpected dataset revision")
     groups, paths, hashes = {}, set(), {}
     for row in plan["rows"]:
@@ -56,11 +58,18 @@ def validate(plan):
             raise ValueError("Duplicate/unsafe file path")
         paths.add(name)
         if groups.setdefault(row["group"], row["split"]) != row["split"]:
-            raise ValueError("Action group crosses splits")
-        if row["source"] == "Veo" and row["split"] != "test":
+            raise ValueError("Source/action group crosses splits")
+        if row["split"] not in ("train","validation","test") or row["label"] not in ("real","ai"):
+            raise ValueError("Unknown split or label")
+        if plan["dataset"] == REPO and row["source"] == "Veo" and row["split"] != "test":
             raise ValueError("Held-out generator leaked")
-        if row["label"] != ("real" if row["source"] == "Pexels" else "ai"):
+        if plan["dataset"] == REPO and row["label"] != ("real" if row["source"] == "Pexels" else "ai"):
             raise ValueError("Source label mismatch")
+        if plan["dataset"] == SLOP_REPO:
+            if (row["source"] not in ("instagram","tiktok") or
+                Path(name).parts[:3] != (row["split"],row["source"],row["label"]) or
+                not row["group"]):
+                raise ValueError("SLOP path/source/label mismatch")
         sha = row.get("sha256")
         if not sha or len(sha) != 64:
             raise ValueError("Missing upstream content hash")
@@ -95,8 +104,8 @@ def download(path):
     def get(row):
         target = path.parent / "videos" / row["file"]
         if not target.exists() or digest(target) != row["sha256"]:
-            target = Path(hf_hub_download(REPO, row["file"], repo_type="dataset",
-                                         revision=REVISION, local_dir=path.parent / "videos"))
+            target = Path(hf_hub_download(plan["dataset"], row["file"], repo_type="dataset",
+                                         revision=plan["revision"], local_dir=path.parent / "videos"))
         if digest(target) != row["sha256"]:
             raise ValueError(f"Checksum mismatch: {row['file']}")
         return row["file"]
