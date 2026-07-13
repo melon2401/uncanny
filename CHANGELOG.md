@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased research — 2026-11-24
+
+- Completed combined WaveRep/DINOv3 training and all 23 saved-export checks.
+- Rejected the candidate: fewer false flags but substantially worse AI detection
+  on saved social videos. Published aggregate results without private media.
+- Added resumable social-data training with provenance, resolution matching,
+  artifact verification and independent-creator count checks. Dataset access is
+  still required; no automatic model deployment.
+- 68 Python checks pass, including orchestration and feature-normalization tests.
+
 ## Unreleased research — 2026-11-17
 
 - Trained a frozen-DINOv3 classifier with a pinned, checksum-verified DeepAction subset.

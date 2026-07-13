@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-24",
+  "decision": "Rejected for live use: saved-export AI detection regressed from 7/10 to 2/10",
+  "development": {
+    "evaluation": "consumed_deepaction_test_now_development_not_independent",
+    "candidate_sha256": "3f1cb927851c0dabaf4d4136c2821f67655a7bdbdedad031b3eb3f2f29fd541a",
+    "candidate": {
+      "ai_clips": 120,
+      "real_clips": 20,
+      "ai_flagged": 98,
+      "ai_missed": 22,
+      "real_false_flags": 0,
+      "ai_recall": 0.8166666666666667,
+      "real_false_positive_rate": 0.0,
+      "balanced_accuracy": 0.9083333333333333,
+      "ai_recall_95ci": [
+        0.7379908648282967,
+        0.8756969964398578
+      ],
+      "real_false_positive_rate_95ci": [
+        0,
+        0.16112515805281938
+      ]
+    },
+    "waverep": {
+      "ai_clips": 120,
+      "real_clips": 20,
+      "ai_flagged": 116,
+      "ai_missed": 4,
+      "real_false_flags": 7,
+      "ai_recall": 0.9666666666666667,
+      "real_false_positive_rate": 0.35,
+      "balanced_accuracy": 0.8083333333333333,
+      "ai_recall_95ci": [
+        0.917419662440894,
+        0.9869624489016494
+      ],
+      "real_false_positive_rate_95ci": [
+        0.18119182410108206,
+        0.5671457233147638
+      ]
+    },
+    "production_ready": false,
+    "meets_research_gate": false,
+    "limitations": "Previously inspected evaluation set: development evidence only."
+  },
+  "regression": {
+    "evaluation": "already_seen_user_labeled_regression_not_independent",
+    "candidate_sha256": "3f1cb927851c0dabaf4d4136c2821f67655a7bdbdedad031b3eb3f2f29fd541a",
+    "family": "combined",
+    "candidate": {
+      "ai_clips": 10,
+      "real_clips": 13,
+      "ai_flagged": 2,
+      "ai_missed": 8,
+      "real_false_flags": 0,
+      "ai_recall": 0.2,
+      "real_false_positive_rate": 0.0,
+      "balanced_accuracy": 0.6,
+      "ai_recall_95ci": [
+        0.05668215145437519,
+        0.5098375284633583
+      ],
+      "real_false_positive_rate_95ci": [
+        0,
+        0.22809537235419838
+      ]
+    },
+    "waverep": {
+      "ai_clips": 10,
+      "real_clips": 13,
+      "ai_flagged": 7,
+      "ai_missed": 3,
+      "real_false_flags": 1,
+      "ai_recall": 0.7,
+      "real_false_positive_rate": 0.07692307692307693,
+      "balanced_accuracy": 0.8115384615384615,
+      "ai_recall_95ci": [
+        0.39677814746114537,
+        0.8922087325936989
+      ],
+      "real_false_positive_rate_95ci": [
+        0.013710421242556586,
+        0.3331395092109959
+      ]
+    },
+    "captures_evaluated": 23,
+    "median_warm_inference_seconds": 2.693715521003469,
+    "production_ready": false
+  },
+  "note": "Development set and user exports were already inspected; these results do not estimate independent generalization."
+}

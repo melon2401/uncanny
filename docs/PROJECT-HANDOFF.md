@@ -1,11 +1,25 @@
 # Uncanny — conversation and project handoff
 
-Updated 2026-11-17. This is a curated transfer of decisions and context from the
+Updated 2026-11-24. This is a curated transfer of decisions and context from the
 Codex conversation, not a verbatim transcript. Read current source, Git status and
 experiment reports before acting; older status paragraphs may be superseded.
 
 ## Current checkpoint (supersedes older runtime notes below)
 
+- Combined-model follow-up is complete and **also rejected**. Development: 98/120
+  AI flags, 0/20 real false flags. Saved exports: only 2/10 AI flags, 0/13 real
+  false flags. Read `docs/FUSION-RESULTS-2026-11-24.md`. Do not promote or retune
+  on these known failures and claim independent accuracy.
+- All 620 DINO feature entries and 620 WaveRep cache entries are available under
+  `.models/training/deepaction-v1/`. The locked combined head and rejection record
+  live in its `fusion-v1/` folder. No user data was used for fitting.
+- SLOP was still gated on Nov 24. Saved login is valid/read-role, dataset returns
+  403. User has a pending question about the status shown on their HF web page.
+- `run_social_training.py --prepare-only` checks access and builds the private
+  resolution-matched plan after approval. The full command resumes download,
+  feature extraction, validation-selected fusion fitting and a new test. It does
+  not deploy. Full real-data execution is unverified until access exists; mocked
+  orchestration tests pass. See `docs/FUSION-AND-SOCIAL-PROTOCOL.md`.
 - Pilot is complete and **not promoted**. Read `docs/TRAINING-RESULTS-2026-11-17.md`:
   candidate flags 82/120 public AI clips vs WaveRep 116/120; real false flags 2/20
   vs 7/20. On user exports, AI flags 6/10 vs 7/10; both false-flag 1/13 real sources.

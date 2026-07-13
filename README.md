@@ -78,6 +78,13 @@ from 7/20 real clips to 2/20, but AI detections fell from 116/120 to 82/120. It 
 underperformed on saved user exports, so it was not deployed. See the
 [completed comparison and next training step](docs/TRAINING-RESULTS-2026-11-17.md).
 
+**Combined-model follow-up:** a learned WaveRep/DINOv3 combination flagged 98/120
+AI clips with 0/20 real false flags on the already-inspected development set, but
+only 2/10 AI examples in saved user exports. It was also rejected for live use.
+The [full result](docs/FUSION-RESULTS-2026-11-24.md) and
+[resumable social-video training workflow](docs/FUSION-AND-SOCIAL-PROTOCOL.md)
+document the remaining dataset-access dependency and evaluation criteria.
+
 ## Measured results and honest limits
 
 On 11 already-inspected, user-labeled motion captures, the current main-model
