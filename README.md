@@ -8,6 +8,14 @@ portfolio beta, not a validated authenticity verifier or a Chrome Web Store rele
 
 *Interface preview using a simulated browser-tab context; not a detection result.*
 
+**At a glance**
+
+- Chrome MV3 side panel → frame capture → local Python service → PyTorch models. No frames leave the machine.
+- Main detector: pretrained WaveRep (DINOv2-based), 6 sampled frames, abstains unless 5 of 6 agree. ~1.3–2.2 s per analysis on an M-series Mac.
+- Optional motion research path (DINOv3 + STALL): Apple-GPU batching cut warm inference from ~43 s to 3–4 s per clip.
+- Trained my own classifiers on frozen DINOv3 / WaveRep features (DeepAction, 359 training videos). The best one cut false flags from 7/20 to 0/20 but caught only 2/10 AI clips from real social feeds, so it was **not deployed**. See [results](docs/FUSION-RESULTS-2026-11-24.md).
+- 60+ automated Python and JS tests; documented false positives and limits instead of an accuracy headline.
+
 ## Use it
 
 Tested on macOS Apple Silicon with Chrome. Python 3.11 or 3.12 and several GB of
