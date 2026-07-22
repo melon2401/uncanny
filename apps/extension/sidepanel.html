@@ -1,52 +1,47 @@
 <!doctype html>
-<html lang="en" class="side-panel">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Uncanny — Look twice.</title>
-  <link rel="stylesheet" href="popup.css">
+  <title>Uncanny</title>
+  <link rel="stylesheet" href="panel.css">
 </head>
 <body>
-  <main class="popup">
-    <header><div class="wordmark">uncanny</div><span class="tagline">LOOK TWICE.</span></header>
-    <div class="context"><span class="context-dot"></span><span id="platform-name">Checking page…</span><span class="preview-label">ON DEVICE</span></div>
-    <section id="scanner" class="scanner" aria-label="Human-to-robot character scanning animation">
-      <span class="corner top-left"></span><span class="corner top-right"></span>
-      <span class="corner bottom-left"></span><span class="corner bottom-right"></span>
-      <div class="character">
-        <img src="assets/human.png" alt="Illustrated woman wearing orange, denim jorts and high-top sneakers" width="1024" height="1536">
-        <img class="robot-layer" src="assets/robot.png" alt="" aria-hidden="true" width="1024" height="1536">
-        <div class="scan-beam" aria-hidden="true"></div>
-      </div>
-      <span class="scan-label" aria-hidden="true">UNCANNY</span>
-    </section>
-    <div class="heading-row"><h1 id="headline">A second look.</h1><span id="activity" class="activity" aria-hidden="true"><i></i><i></i><i></i></span></div>
-    <p id="status" role="status">Play a video to capture six frames.</p>
-    <p class="mode-note">Visual analysis · six sampled frames</p>
-    <button id="analyze-button" type="button" disabled>Analyze video</button>
-    <section id="capture-results" hidden aria-label="Captured video frames">
-      <p id="score-result" role="status"></p>
-      <button id="score-frames" type="button" hidden>Retry analysis</button>
-      <details id="frame-details">
-      <summary id="frames-summary">View six captured frames</summary>
-      <div id="frames"></div>
-      <p id="capture-note"></p>
-      <label for="known-label">Optional: label this sample</label>
-      <select id="known-label"><option value="unknown">Unknown</option><option value="ai">Known AI</option><option value="real">Known real</option></select>
-      <button id="save-sample" type="button">Export sample</button>
-      <p class="disclaimer">Saves frames and this video’s URL to a local JSON file. Nothing is uploaded.</p>
+  <header><span class="wordmark">uncanny</span><span class="tagline">LOOK TWICE.</span></header>
+  <main>
+    <p class="context"><span class="dot"></span><span id="platform">Checking page…</span><span class="private">ON DEVICE</span></p>
+
+    <div class="sheet" id="sheet">
+      <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+      <div id="doll"></div>
+      <div class="beam" id="beam" hidden></div>
+      <span class="readout" id="readout" aria-hidden="true"></span>
+    </div>
+
+    <h1 id="headline" tabindex="-1">A second look.</h1>
+    <p id="status" role="status">Play a video, then check it.</p>
+    <button id="check" type="button" disabled>Check this video</button>
+
+    <section id="result" hidden aria-label="Frames checked">
+      <ol id="frames"></ol>
+      <p class="key"><span>← looks filmed</span><span>looks generated →</span></p>
+      <details>
+        <summary>What do the bars mean?</summary>
+        <p>Each bar is the model's raw signal for one frame. Longer means stronger, and the middle line is where it can't tell. They are not percentages.</p>
       </details>
-      <button id="clear-frames" type="button">Clear frames</button>
+      <details id="help">
+        <summary>Know the answer? Help test Uncanny</summary>
+        <label for="truth">This video is</label>
+        <select id="truth"><option value="ai">AI-generated</option><option value="real">Real</option></select>
+        <button id="save" type="button" class="quiet">Save test sample</button>
+        <p>Saves the six frames and the video's link to a file on your computer. Nothing is uploaded.</p>
+      </details>
     </section>
-    <details id="capture-options">
-      <summary>Advanced: motion research</summary>
-      <p class="disclaimer">Captures about four seconds and checks one usable section. Experimental: animation and edits can mislead it.</p>
-      <button id="capture-motion" type="button" disabled>Check a motion section</button>
-    </details>
-    <p class="disclaimer">Experimental · v0.4.2 beta<br>Evidence about sampled frames—not proof of authenticity.</p>
+
+    <p class="or"><label class="link" for="file">Check a video file instead</label><input id="file" type="file" accept="video/*"></p>
   </main>
+  <footer>Evidence, not proof. Uncanny can be wrong.</footer>
   <script src="capture.js"></script>
-  <script src="score.js"></script>
-  <script src="popup.js"></script>
+  <script type="module" src="panel.mjs"></script>
 </body>
 </html>

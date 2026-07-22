@@ -20,9 +20,10 @@ function sampleVideo(session, expectedUrl, motion = false) {
   if (motion && video.playbackRate !== 1) throw new Error('Use normal playback speed for a motion test.');
   globalThis.__uncannyFrameSession = { session, video, source, time: video.currentTime };
   const frame = { time: video.currentTime, source, page: location.href, viewport: { width: innerWidth, height: innerHeight }, element: { left: r.left, top: r.top, width: r.width, height: r.height } };
-  // Prefer clean video pixels, without page captions and controls.
+  // Prefer clean video pixels, without page captions and controls. Keep them full size:
+  // shrinking crisp footage made the detector flag more real videos.
   const canvas = document.createElement('canvas');
-  const scale = Math.min(1, (motion ? 720 : 1280) / Math.max(video.videoWidth, video.videoHeight));
+  const scale = motion ? Math.min(1, 720 / Math.max(video.videoWidth, video.videoHeight)) : 1;
   canvas.width = Math.round(video.videoWidth * scale); canvas.height = Math.round(video.videoHeight * scale);
   frame.width = canvas.width; frame.height = canvas.height;
   frame.sourceWidth = video.videoWidth; frame.sourceHeight = video.videoHeight;

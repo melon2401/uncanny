@@ -1,24 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Uncanny",
-  "version": "0.4.2",
-  "description": "Estimate whether Shorts, Reels, and TikToks contain AI-generated visual content.",
-  "permissions": [
-    "activeTab",
-    "scripting",
-    "sidePanel"
-  ],
-  "host_permissions": [
-    "http://127.0.0.1/*"
-  ],
-  "action": {
-    "default_title": "Analyze with Uncanny"
-  },
-  "minimum_chrome_version": "116",
-  "background": {
-    "service_worker": "background.js"
-  },
-  "side_panel": {
-    "default_path": "sidepanel.html"
-  }
+  "version": "1.0.0",
+  "description": "Look twice. Checks the video you're watching for signs that it was made by AI, on your own computer.",
+  "permissions": ["activeTab", "scripting", "sidePanel"],
+  "action": { "default_title": "Check this video with Uncanny" },
+  "icons": { "16": "assets/icon16.png", "48": "assets/icon48.png", "128": "assets/icon128.png" },
+  "minimum_chrome_version": "121",
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "content_security_policy": { "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'" },
+  "cross_origin_embedder_policy": { "value": "require-corp" },
+  "cross_origin_opener_policy": { "value": "same-origin" }
 }
