@@ -1,0 +1,1907 @@
+{
+ "date": "2026-12-24",
+ "policy": "signal-mean-v2",
+ "rule": "mean of six frame signals: above 2.0 is AI, below -4.0 is no strong signs, otherwise unsure",
+ "frames": "captured in Chrome from clips re-encoded as H.264 crf 28, 2 Mbit/s cap, long side up to 1280",
+ "removed_before_scoring": {
+  "dr137": "blank surface",
+  "dr138": "blank surface",
+  "dr140": "blank surface",
+  "dr145": "blank surface",
+  "dr151": "blank surface",
+  "dr167": "screen recording",
+  "dr168": "black",
+  "tr195": "origin unclear",
+  "tr199": "motion-graphics ad",
+  "tr200": "actually a Sora clip",
+  "tr209": "origin unclear (looks rendered)",
+  "tr212": "title card",
+  "tr233": "origin unclear",
+  "tr234": "origin unclear",
+  "tr236": "origin unclear"
+ },
+ "earlier_run": {
+  "frames": "extracted with OpenCV",
+  "rule": "above 1.0 AI, below -3.5 no strong signs",
+  "counts": {
+   "ai/ai": 34,
+   "ai/unsure": 22,
+   "ai/real": 9,
+   "real/ai": 1,
+   "real/unsure": 5,
+   "real/real": 39
+  }
+ },
+ "clips": [
+  {
+   "id": "ta072",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/northern_lights.mp4",
+   "signals": [
+    1.27,
+    0.89,
+    0.76,
+    0.89,
+    1.06,
+    1.76
+   ],
+   "score": 1.11,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta073",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/orange_fish.mp4",
+   "signals": [
+    4.03,
+    1.95,
+    2.95,
+    4.03,
+    -4.16,
+    -2.44
+   ],
+   "score": 1.06,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta074",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/cinematic_panda1.mp4",
+   "signals": [
+    -3.91,
+    -7.92,
+    -8.14,
+    -8.22,
+    -8.27,
+    -8.03
+   ],
+   "score": -7.42,
+   "verdict": "real"
+  },
+  {
+   "id": "ta075",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/Chocolate_syrup_pouring_on_a_vanilla_ice_cream_DSLR_photograph.mp4",
+   "signals": [
+    5.89,
+    6.77,
+    5.09,
+    5.57,
+    3.57,
+    4.29
+   ],
+   "score": 5.2,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta076",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/astronaut.mp4",
+   "signals": [
+    -7.32,
+    -6.71,
+    -7.88,
+    -6.9,
+    -6.97,
+    -7.28
+   ],
+   "score": -7.18,
+   "verdict": "real"
+  },
+  {
+   "id": "ta077",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/dog_headphones.mp4",
+   "signals": [
+    4.81,
+    1.05,
+    2.7,
+    5.55,
+    3.51,
+    4.77
+   ],
+   "score": 3.73,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta078",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/poodle.mp4",
+   "signals": [
+    7.62,
+    4.93,
+    6.21,
+    4.55,
+    6.77,
+    5.83
+   ],
+   "score": 5.99,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta079",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/colorful_fish.mp4",
+   "signals": [
+    -1.07,
+    -5.93,
+    -2.59,
+    -3.62,
+    -0.51,
+    0.62
+   ],
+   "score": -2.18,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta080",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/mouse.mp4",
+   "signals": [
+    7.46,
+    3.84,
+    5.73,
+    5.17,
+    7.5,
+    7.52
+   ],
+   "score": 6.21,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta081",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/sunset.mp4",
+   "signals": [
+    1.35,
+    -0.82,
+    -1.22,
+    0.03,
+    -1.02,
+    -1.66
+   ],
+   "score": -0.56,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta082",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/cinematic_temple.mp4",
+   "signals": [
+    -7.0,
+    -7.51,
+    -8.8,
+    -8.63,
+    -8.46,
+    -8.71
+   ],
+   "score": -8.18,
+   "verdict": "real"
+  },
+  {
+   "id": "ta083",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/Jack_russell_terrier_dog_snowboarding.mp4",
+   "signals": [
+    -1.56,
+    -3.07,
+    -0.78,
+    -0.88,
+    -4.1,
+    -3.38
+   ],
+   "score": -2.29,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta084",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/cinematic_boat.mp4",
+   "signals": [
+    1.46,
+    -2.54,
+    -0.34,
+    -0.88,
+    -0.06,
+    3.22
+   ],
+   "score": 0.14,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta085",
+   "label": "ai",
+   "source": "lumiere",
+   "repo": "https://github.com/lumiere-video/lumiere-video.github.io",
+   "file": "videos/text-to-video/red_car.mp4",
+   "signals": [
+    -7.88,
+    -5.21,
+    -6.12,
+    -5.8,
+    -7.56,
+    1.1
+   ],
+   "score": -5.25,
+   "verdict": "real"
+  },
+  {
+   "id": "ta086",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v_10s/chicken.mp4",
+   "signals": [
+    3.47,
+    3.99,
+    4.44,
+    5.84,
+    5.3,
+    4.86
+   ],
+   "score": 4.65,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta087",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/waking.mp4",
+   "signals": [
+    2.24,
+    3.66,
+    3.43,
+    4.46,
+    4.89,
+    1.16
+   ],
+   "score": 3.31,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta088",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/campfire.mp4",
+   "signals": [
+    6.09,
+    5.67,
+    4.36,
+    2.91,
+    2.23,
+    4.16
+   ],
+   "score": 4.24,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta089",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/explosion.mp4",
+   "signals": [
+    3.46,
+    -0.89,
+    -1.02,
+    -0.86,
+    3.44,
+    3.05
+   ],
+   "score": 1.2,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta090",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v_10s/fireworks.mp4",
+   "signals": [
+    -4.68,
+    2.02,
+    1.37,
+    -3.32,
+    -1.82,
+    -4.08
+   ],
+   "score": -1.75,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta091",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/rail.mp4",
+   "signals": [
+    8.86,
+    8.55,
+    9.24,
+    9.44,
+    9.39,
+    9.51
+   ],
+   "score": 9.16,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta092",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v_10s/dusk.mp4",
+   "signals": [
+    -3.05,
+    -5.72,
+    -3.24,
+    -2.08,
+    -5.98,
+    -1.16
+   ],
+   "score": -3.54,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta093",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/tsunami.mp4",
+   "signals": [
+    4.3,
+    3.76,
+    0.93,
+    -0.96,
+    4.88,
+    6.75
+   ],
+   "score": 3.28,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta094",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/tokyo.mp4",
+   "signals": [
+    7.91,
+    7.36,
+    6.85,
+    6.22,
+    7.84,
+    8.34
+   ],
+   "score": 7.42,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta095",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/churning.mp4",
+   "signals": [
+    3.73,
+    3.04,
+    2.53,
+    1.24,
+    0.73,
+    1.28
+   ],
+   "score": 2.09,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta096",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/church.mp4",
+   "signals": [
+    0.43,
+    -0.42,
+    0.6,
+    2.78,
+    3.5,
+    2.68
+   ],
+   "score": 1.59,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta097",
+   "label": "ai",
+   "source": "pyramid-flow",
+   "repo": "https://github.com/pyramid-flow/pyramid-flow.github.io",
+   "file": "static/videos/t2v/waves.mp4",
+   "signals": [
+    -0.32,
+    1.54,
+    2.55,
+    0.71,
+    -1.23,
+    -3.41
+   ],
+   "score": -0.03,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta098",
+   "label": "ai",
+   "source": "wan2.1",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/wan/0040.mp4",
+   "signals": [
+    6.2,
+    6.45,
+    6.54,
+    6.27,
+    5.8,
+    7.15
+   ],
+   "score": 6.4,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta099",
+   "label": "ai",
+   "source": "wan2.1",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/wan/0000.mp4",
+   "signals": [
+    -4.61,
+    -1.25,
+    -6.46,
+    -6.36,
+    -5.14,
+    -0.82
+   ],
+   "score": -4.11,
+   "verdict": "real"
+  },
+  {
+   "id": "ta100",
+   "label": "ai",
+   "source": "wan2.1",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/wan/0014.mp4",
+   "signals": [
+    6.01,
+    4.25,
+    6.69,
+    6.85,
+    5.15,
+    6.44
+   ],
+   "score": 5.9,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta101",
+   "label": "ai",
+   "source": "skyreels2",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/skyreels2/0000.mp4",
+   "signals": [
+    3.25,
+    -2.82,
+    0.8,
+    -1.84,
+    -4.56,
+    -2.32
+   ],
+   "score": -1.25,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta102",
+   "label": "ai",
+   "source": "skyreels2",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/skyreels2/0014.mp4",
+   "signals": [
+    7.97,
+    8.17,
+    7.91,
+    6.78,
+    4.6,
+    6.8
+   ],
+   "score": 7.04,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta103",
+   "label": "ai",
+   "source": "skyreels2",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "static/videos/skyreels2/0040.mp4",
+   "signals": [
+    9.7,
+    9.74,
+    8.63,
+    8.69,
+    8.63,
+    9.44
+   ],
+   "score": 9.14,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta104",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A close-up shot of a woman in a noir-inspired style, with smoky lighting and a blurred background hi-0.mp4",
+   "signals": [
+    -3.81,
+    -4.64,
+    -1.6,
+    1.97,
+    3.98,
+    3.98
+   ],
+   "score": -0.02,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta105",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A close-up of honey being drizzled onto pancakes, the thick golden liquid flowing slowly and smoothl-0.mp4",
+   "signals": [
+    5.64,
+    5.89,
+    4.91,
+    4.07,
+    4.98,
+    5.88
+   ],
+   "score": 5.23,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta106",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-10s/An old man in a flowing green dress and a wide-brimmed sun hat takes a leisurely stroll across the i-0.mp4",
+   "signals": [
+    5.03,
+    4.48,
+    5.11,
+    3.49,
+    5.3,
+    6.37
+   ],
+   "score": 4.96,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta107",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/vbench/A cozy indoor setting with two pandas sitting on plush chairs, engaged in a thoughtful discussion ab-3.mp4",
+   "signals": [
+    6.7,
+    8.34,
+    7.92,
+    8.59,
+    7.41,
+    8.9
+   ],
+   "score": 7.98,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta108",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A close-up shot of someone carefully pouring milk into a cup, with the milk flowing smoothly and fil-0.mp4",
+   "signals": [
+    -5.25,
+    -1.43,
+    -3.46,
+    -1.31,
+    4.67,
+    0.59
+   ],
+   "score": -1.03,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta109",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A close-up shot of a ceramic teacup slowly pouring water into a gla.mp4",
+   "signals": [
+    2.49,
+    -1.3,
+    -2.15,
+    -3.75,
+    -0.43,
+    1.51
+   ],
+   "score": -0.6,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta110",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-10s/A chameleon in a spy-themed outfit, blending seamlessly into diverse backgrounds. The chameleon wear-0.mp4",
+   "signals": [
+    2.9,
+    3.23,
+    4.87,
+    6.7,
+    7.5,
+    6.09
+   ],
+   "score": 5.22,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta111",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/vbench/A playful raccoon is seen playing an electronic guitar, strumming the strings with its front paws. T-3.mp4",
+   "signals": [
+    2.55,
+    4.78,
+    5.2,
+    6.12,
+    6.2,
+    8.13
+   ],
+   "score": 5.5,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta112",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/vbench/A serene Pacific coast scene featuring the picturesque town of Carmel-by-the-Sea. The video opens wi-4.mp4",
+   "signals": [
+    -2.57,
+    -4.42,
+    -5.46,
+    -0.23,
+    -1.72,
+    -2.01
+   ],
+   "score": -2.74,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta113",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A dynamic over-the-shoulder perspective of a chef meticulously plating a dish in a bustling kitchen.-0.mp4",
+   "signals": [
+    0.46,
+    -5.4,
+    -3.51,
+    -5.82,
+    -5.26,
+    -3.77
+   ],
+   "score": -3.88,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta114",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/vbench/A beautiful coastal beach during springtime, where gentle waves lap against the soft golden sand. Th-4.mp4",
+   "signals": [
+    2.26,
+    7.12,
+    1.06,
+    7.0,
+    8.17,
+    4.17
+   ],
+   "score": 4.96,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta115",
+   "label": "ai",
+   "source": "self-forcing",
+   "repo": "https://github.com/self-forcing/self-forcing.github.io",
+   "file": "examples/movie-gen-5s/A cinematic scene in the style of a fantasy drama, depicting a person walking through a serene field-0.mp4",
+   "signals": [
+    2.96,
+    -3.03,
+    -0.56,
+    -3.26,
+    -5.16,
+    -1.67
+   ],
+   "score": -1.78,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta116",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/sft/4.mp4",
+   "signals": [
+    -5.36,
+    -8.25,
+    -5.31,
+    -5.49,
+    -5.72,
+    -6.78
+   ],
+   "score": -6.15,
+   "verdict": "real"
+  },
+  {
+   "id": "ta117",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/sft/6.mp4",
+   "signals": [
+    3.15,
+    -5.25,
+    -5.28,
+    -5.66,
+    -6.91,
+    -1.31
+   ],
+   "score": -3.54,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta118",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/68941856 (1).mp4",
+   "signals": [
+    5.77,
+    5.15,
+    3.4,
+    3.82,
+    4.56,
+    3.53
+   ],
+   "score": 4.37,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta119",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/68941856.mp4",
+   "signals": [
+    -2.08,
+    -3.53,
+    -7.32,
+    -7.48,
+    -7.23,
+    -6.75
+   ],
+   "score": -5.73,
+   "verdict": "real"
+  },
+  {
+   "id": "ta120",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/sft/2.mp4",
+   "signals": [
+    -5.36,
+    -2.44,
+    -0.81,
+    -0.98,
+    1.13,
+    -6.68
+   ],
+   "score": -2.52,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta121",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/distill/4.mp4",
+   "signals": [
+    -3.84,
+    0.13,
+    3.26,
+    7.4,
+    -3.01,
+    -3.57
+   ],
+   "score": 0.06,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta122",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/sft/5.mp4",
+   "signals": [
+    -1.18,
+    2.35,
+    3.15,
+    1.44,
+    0.39,
+    -2.11
+   ],
+   "score": 0.67,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta123",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/video5237959401997893857.mp4",
+   "signals": [
+    -2.31,
+    -5.1,
+    -2.38,
+    -2.51,
+    -2.78,
+    2.5
+   ],
+   "score": -2.1,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta124",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/distill/1.mp4",
+   "signals": [
+    2.26,
+    -3.16,
+    -2.6,
+    -0.85,
+    -3.44,
+    1.26
+   ],
+   "score": -1.09,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta125",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/sft/1.mp4",
+   "signals": [
+    1.12,
+    0.88,
+    4.97,
+    5.53,
+    3.13,
+    1.28
+   ],
+   "score": 2.82,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta126",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/642423904.mp4",
+   "signals": [
+    6.45,
+    5.57,
+    4.2,
+    2.91,
+    4.66,
+    5.39
+   ],
+   "score": 4.86,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta127",
+   "label": "ai",
+   "source": "kandinsky5",
+   "repo": "https://github.com/kandinskylab/kandinsky-5",
+   "file": "assets/generation_examples/1512407739 (1).mp4",
+   "signals": [
+    0.28,
+    -0.19,
+    0.11,
+    -1.92,
+    1.05,
+    0.78
+   ],
+   "score": 0.02,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta128",
+   "label": "ai",
+   "source": "cogvideox",
+   "repo": "https://github.com/zai-org/CogVideo",
+   "file": "resources/videos/1.mp4",
+   "signals": [
+    5.79,
+    3.2,
+    7.38,
+    5.49,
+    3.5,
+    0.46
+   ],
+   "score": 4.3,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta129",
+   "label": "ai",
+   "source": "cogvideox",
+   "repo": "https://github.com/zai-org/CogVideo",
+   "file": "resources/videos/2.mp4",
+   "signals": [
+    3.21,
+    0.27,
+    4.94,
+    2.64,
+    7.51,
+    1.92
+   ],
+   "score": 3.41,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta130",
+   "label": "ai",
+   "source": "cogvideox",
+   "repo": "https://github.com/zai-org/CogVideo",
+   "file": "resources/videos/3.mp4",
+   "signals": [
+    8.53,
+    6.93,
+    8.87,
+    4.94,
+    7.79,
+    5.46
+   ],
+   "score": 7.09,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta131",
+   "label": "ai",
+   "source": "cogvideox",
+   "repo": "https://github.com/zai-org/CogVideo",
+   "file": "resources/videos/4.mp4",
+   "signals": [
+    -6.98,
+    -6.47,
+    -6.92,
+    -5.8,
+    -6.22,
+    -6.74
+   ],
+   "score": -6.52,
+   "verdict": "real"
+  },
+  {
+   "id": "ta132",
+   "label": "ai",
+   "source": "infinitystar",
+   "repo": "https://github.com/FoundationVision/InfinityStar",
+   "file": "data/interactive_toy_videos/011341aa8bea615b76d69423862f5f31/0000_refine_720p.mp4",
+   "signals": [
+    3.6,
+    -0.4,
+    1.41,
+    -2.65,
+    0.07,
+    3.42
+   ],
+   "score": 0.91,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta133",
+   "label": "ai",
+   "source": "infinitystar",
+   "repo": "https://github.com/FoundationVision/InfinityStar",
+   "file": "data/interactive_toy_videos/00a79efb495c29e082c246e9ca9a7e8f/0000_refine_720p.mp4",
+   "signals": [
+    6.12,
+    5.23,
+    8.46,
+    3.43,
+    -1.34,
+    3.06
+   ],
+   "score": 4.16,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta134",
+   "label": "ai",
+   "source": "infinitystar",
+   "repo": "https://github.com/FoundationVision/InfinityStar",
+   "file": "data/interactive_toy_videos/012900f0605d2e4777119aeefaa7f31b/0000_refine_720p.mp4",
+   "signals": [
+    -0.56,
+    3.03,
+    0.83,
+    3.14,
+    2.92,
+    4.19
+   ],
+   "score": 2.26,
+   "verdict": "ai"
+  },
+  {
+   "id": "ta135",
+   "label": "ai",
+   "source": "infinitystar",
+   "repo": "https://github.com/FoundationVision/InfinityStar",
+   "file": "data/interactive_toy_videos/0037784abafa76e2b84fe746750a7988/0000_refine_720p.mp4",
+   "signals": [
+    1.59,
+    -3.29,
+    -2.1,
+    -0.52,
+    1.74,
+    2.12
+   ],
+   "score": -0.08,
+   "verdict": "unsure"
+  },
+  {
+   "id": "ta136",
+   "label": "ai",
+   "source": "infinitystar",
+   "repo": "https://github.com/FoundationVision/InfinityStar",
+   "file": "data/interactive_toy_videos/002a061bdbc110ca8fb48e7e0a663c94/0000_refine_720p.mp4",
+   "signals": [
+    4.48,
+    -1.2,
+    4.78,
+    6.98,
+    2.34,
+    3.6
+   ],
+   "score": 3.5,
+   "verdict": "ai"
+  },
+  {
+   "id": "tr189",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/applausing.mp4",
+   "signals": [
+    -5.9,
+    -1.52,
+    -1.78,
+    -0.17,
+    -3.91,
+    -2.25
+   ],
+   "score": -2.59,
+   "verdict": "unsure"
+  },
+  {
+   "id": "tr190",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/birthday.mp4",
+   "signals": [
+    -6.17,
+    -8.97,
+    -7.83,
+    -8.2,
+    -7.5,
+    -8.56
+   ],
+   "score": -7.87,
+   "verdict": "real"
+  },
+  {
+   "id": "tr191",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/boat.mp4",
+   "signals": [
+    -7.24,
+    -6.36,
+    -6.78,
+    -6.59,
+    -7.11,
+    -6.42
+   ],
+   "score": -6.75,
+   "verdict": "real"
+  },
+  {
+   "id": "tr192",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/dog_barking.mp4",
+   "signals": [
+    -9.28,
+    -9.57,
+    -10.13,
+    -9.43,
+    -9.17,
+    -9.89
+   ],
+   "score": -9.58,
+   "verdict": "real"
+  },
+  {
+   "id": "tr193",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/silence_girl.mp4",
+   "signals": [
+    -5.5,
+    -5.09,
+    -6.41,
+    -6.78,
+    -5.44,
+    -4.88
+   ],
+   "score": -5.68,
+   "verdict": "real"
+  },
+  {
+   "id": "tr194",
+   "label": "real",
+   "source": "DAMO-NLP-SG/Video-LLaMA",
+   "repo": "https://github.com/DAMO-NLP-SG/Video-LLaMA",
+   "file": "examples/skateboarding_dog.mp4",
+   "signals": [
+    -4.38,
+    -5.52,
+    -7.78,
+    -6.5,
+    -4.27,
+    -3.71
+   ],
+   "score": -5.36,
+   "verdict": "real"
+  },
+  {
+   "id": "tr196",
+   "label": "real",
+   "source": "DAMO-NLP-SG/VideoLLaMA3",
+   "repo": "https://github.com/DAMO-NLP-SG/VideoLLaMA3",
+   "file": "inference/notebooks/visuals/basketball.mp4",
+   "signals": [
+    -9.24,
+    -9.09,
+    -9.13,
+    -8.37,
+    -9.42,
+    -8.25
+   ],
+   "score": -8.92,
+   "verdict": "real"
+  },
+  {
+   "id": "tr197",
+   "label": "real",
+   "source": "DAMO-NLP-SG/VideoLLaMA3",
+   "repo": "https://github.com/DAMO-NLP-SG/VideoLLaMA3",
+   "file": "inference/notebooks/visuals/cola.mp4",
+   "signals": [
+    -1.99,
+    -8.45,
+    -9.0,
+    -9.47,
+    -9.12,
+    -7.72
+   ],
+   "score": -7.63,
+   "verdict": "real"
+  },
+  {
+   "id": "tr198",
+   "label": "real",
+   "source": "DAMO-NLP-SG/VideoLLaMA3",
+   "repo": "https://github.com/DAMO-NLP-SG/VideoLLaMA3",
+   "file": "inference/notebooks/visuals/long.mp4",
+   "signals": [
+    -9.09,
+    -1.35,
+    -3.07,
+    -9.17,
+    -9.44,
+    -7.34
+   ],
+   "score": -6.58,
+   "verdict": "real"
+  },
+  {
+   "id": "tr201",
+   "label": "real",
+   "source": "OpenGVLab/Ask-Anything",
+   "repo": "https://github.com/OpenGVLab/Ask-Anything",
+   "file": "example/hitting_baseball.mp4",
+   "signals": [
+    -7.61,
+    -8.71,
+    -8.21,
+    -9.46,
+    -8.6,
+    -8.31
+   ],
+   "score": -8.48,
+   "verdict": "real"
+  },
+  {
+   "id": "tr202",
+   "label": "real",
+   "source": "OpenGVLab/Ask-Anything",
+   "repo": "https://github.com/OpenGVLab/Ask-Anything",
+   "file": "example/yoga.mp4",
+   "signals": [
+    -7.8,
+    -8.96,
+    -8.9,
+    -8.57,
+    -7.42,
+    -7.79
+   ],
+   "score": -8.24,
+   "verdict": "real"
+  },
+  {
+   "id": "tr203",
+   "label": "real",
+   "source": "OpenGVLab/Ask-Anything",
+   "repo": "https://github.com/OpenGVLab/Ask-Anything",
+   "file": "video_chat/example/jesse_dance.mp4",
+   "signals": [
+    -8.8,
+    -10.25,
+    -9.87,
+    -9.43,
+    -8.52,
+    -9.0
+   ],
+   "score": -9.31,
+   "verdict": "real"
+  },
+  {
+   "id": "tr204",
+   "label": "real",
+   "source": "OpenGVLab/Ask-Anything",
+   "repo": "https://github.com/OpenGVLab/Ask-Anything",
+   "file": "video_chat_text/video_chat_with_ChatGPT/images/making_cake.mp4",
+   "signals": [
+    -6.85,
+    -2.6,
+    -6.57,
+    -6.8,
+    -6.19,
+    -7.31
+   ],
+   "score": -6.05,
+   "verdict": "real"
+  },
+  {
+   "id": "tr205",
+   "label": "real",
+   "source": "OpenGVLab/Ask-Anything",
+   "repo": "https://github.com/OpenGVLab/Ask-Anything",
+   "file": "video_chat_text/video_chat_with_ChatGPT/images/playing_guitar.mp4",
+   "signals": [
+    -8.41,
+    -9.09,
+    -8.68,
+    -8.24,
+    -8.56,
+    -8.23
+   ],
+   "score": -8.53,
+   "verdict": "real"
+  },
+  {
+   "id": "tr206",
+   "label": "real",
+   "source": "PKU-YuanGroup/Video-LLaVA",
+   "repo": "https://github.com/PKU-YuanGroup/Video-LLaVA",
+   "file": "videollava/serve/examples/sample_demo_1.mp4",
+   "signals": [
+    -9.7,
+    -9.49,
+    -9.66,
+    -9.53,
+    -8.86,
+    -9.17
+   ],
+   "score": -9.4,
+   "verdict": "real"
+  },
+  {
+   "id": "tr207",
+   "label": "real",
+   "source": "PKU-YuanGroup/Video-LLaVA",
+   "repo": "https://github.com/PKU-YuanGroup/Video-LLaVA",
+   "file": "videollava/serve/examples/sample_demo_13.mp4",
+   "signals": [
+    -5.81,
+    -9.31,
+    -7.53,
+    -7.66,
+    -4.66,
+    -8.62
+   ],
+   "score": -7.26,
+   "verdict": "real"
+  },
+  {
+   "id": "tr208",
+   "label": "real",
+   "source": "PKU-YuanGroup/Video-LLaVA",
+   "repo": "https://github.com/PKU-YuanGroup/Video-LLaVA",
+   "file": "videollava/serve/examples/sample_demo_22.mp4",
+   "signals": [
+    -7.31,
+    -6.6,
+    -5.39,
+    -7.13,
+    -7.4,
+    -5.16
+   ],
+   "score": -6.5,
+   "verdict": "real"
+  },
+  {
+   "id": "tr210",
+   "label": "real",
+   "source": "PKU-YuanGroup/Video-LLaVA",
+   "repo": "https://github.com/PKU-YuanGroup/Video-LLaVA",
+   "file": "videollava/serve/examples/sample_demo_8.mp4",
+   "signals": [
+    -4.3,
+    -5.4,
+    -5.6,
+    -6.38,
+    -3.02,
+    -6.98
+   ],
+   "score": -5.28,
+   "verdict": "real"
+  },
+  {
+   "id": "tr211",
+   "label": "real",
+   "source": "PKU-YuanGroup/Video-LLaVA",
+   "repo": "https://github.com/PKU-YuanGroup/Video-LLaVA",
+   "file": "videollava/serve/examples/sample_demo_9.mp4",
+   "signals": [
+    -1.35,
+    -4.7,
+    -4.29,
+    -3.79,
+    -2.79,
+    -2.18
+   ],
+   "score": -3.19,
+   "verdict": "unsure"
+  },
+  {
+   "id": "tr213",
+   "label": "real",
+   "source": "QwenLM/Qwen3-VL",
+   "repo": "https://github.com/QwenLM/Qwen3-VL",
+   "file": "qwen-vl-finetune/demo/videos/v_TpB_zMG3XBA.mp4",
+   "signals": [
+    -3.14,
+    -4.72,
+    -3.1,
+    -4.37,
+    -5.53,
+    -6.1
+   ],
+   "score": -4.49,
+   "verdict": "real"
+  },
+  {
+   "id": "tr214",
+   "label": "real",
+   "source": "QwenLM/Qwen3-VL",
+   "repo": "https://github.com/QwenLM/Qwen3-VL",
+   "file": "qwen-vl-finetune/demo/videos/v_rBMQFpHspmo.mp4",
+   "signals": [
+    -5.62,
+    -7.21,
+    -6.87,
+    -5.61,
+    -7.17,
+    -4.36
+   ],
+   "score": -6.14,
+   "verdict": "real"
+  },
+  {
+   "id": "tr215",
+   "label": "real",
+   "source": "dmlc/decord",
+   "repo": "https://github.com/dmlc/decord",
+   "file": "examples/Javelin_standing_throw_drill.mkv",
+   "signals": [
+    -7.7,
+    -3.99,
+    -8.57,
+    -8.53,
+    -8.88,
+    -8.04
+   ],
+   "score": -7.62,
+   "verdict": "real"
+  },
+  {
+   "id": "tr216",
+   "label": "real",
+   "source": "dmlc/decord",
+   "repo": "https://github.com/dmlc/decord",
+   "file": "examples/count.mov",
+   "signals": [
+    -5.66,
+    -3.8,
+    -1.16,
+    -7.39,
+    -1.97,
+    -6.06
+   ],
+   "score": -4.34,
+   "verdict": "real"
+  },
+  {
+   "id": "tr217",
+   "label": "real",
+   "source": "dmlc/decord",
+   "repo": "https://github.com/dmlc/decord",
+   "file": "examples/flipping_a_pancake.mkv",
+   "signals": [
+    -8.69,
+    -8.73,
+    -7.84,
+    -8.61,
+    -7.92,
+    -6.55
+   ],
+   "score": -8.06,
+   "verdict": "real"
+  },
+  {
+   "id": "tr218",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/apple.mp4",
+   "signals": [
+    -7.3,
+    -6.86,
+    -7.04,
+    -6.7,
+    -4.4,
+    -5.41
+   ],
+   "score": -6.28,
+   "verdict": "real"
+  },
+  {
+   "id": "tr219",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/backpack.mp4",
+   "signals": [
+    -6.9,
+    -8.5,
+    -7.57,
+    -8.76,
+    -8.44,
+    -7.8
+   ],
+   "score": -7.99,
+   "verdict": "real"
+  },
+  {
+   "id": "tr220",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/bear.mp4",
+   "signals": [
+    -9.05,
+    -8.84,
+    -9.01,
+    -9.04,
+    -8.88,
+    -8.94
+   ],
+   "score": -8.96,
+   "verdict": "real"
+  },
+  {
+   "id": "tr221",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/cat.mp4",
+   "signals": [
+    -6.77,
+    -7.74,
+    -6.18,
+    -5.97,
+    -8.44,
+    -6.61
+   ],
+   "score": -6.95,
+   "verdict": "real"
+  },
+  {
+   "id": "tr222",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/paragliding-launch.mp4",
+   "signals": [
+    -9.1,
+    -9.23,
+    -10.05,
+    -8.99,
+    -7.77,
+    -8.23
+   ],
+   "score": -8.9,
+   "verdict": "real"
+  },
+  {
+   "id": "tr223",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/paragliding.mp4",
+   "signals": [
+    -8.06,
+    -8.72,
+    -8.63,
+    -8.69,
+    -8.74,
+    -8.56
+   ],
+   "score": -8.57,
+   "verdict": "real"
+  },
+  {
+   "id": "tr224",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/pillow.mp4",
+   "signals": [
+    -8.56,
+    -8.95,
+    -9.47,
+    -8.83,
+    -9.34,
+    -8.32
+   ],
+   "score": -8.91,
+   "verdict": "real"
+  },
+  {
+   "id": "tr225",
+   "label": "real",
+   "source": "facebookresearch/co-tracker",
+   "repo": "https://github.com/facebookresearch/co-tracker",
+   "file": "gradio_demo/videos/teddy.mp4",
+   "signals": [
+    -9.61,
+    -6.65,
+    -10.36,
+    -10.15,
+    -10.29,
+    -10.33
+   ],
+   "score": -9.57,
+   "verdict": "real"
+  },
+  {
+   "id": "tr226",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "demo/data/gallery/01_dog.mp4",
+   "signals": [
+    -6.88,
+    -6.83,
+    -7.38,
+    -8.48,
+    -8.12,
+    -7.87
+   ],
+   "score": -7.6,
+   "verdict": "real"
+  },
+  {
+   "id": "tr227",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "demo/data/gallery/02_cups.mp4",
+   "signals": [
+    -3.58,
+    -5.0,
+    -4.45,
+    -5.06,
+    -6.13,
+    -8.28
+   ],
+   "score": -5.42,
+   "verdict": "real"
+  },
+  {
+   "id": "tr228",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "demo/data/gallery/03_blocks.mp4",
+   "signals": [
+    -2.81,
+    -3.83,
+    -3.44,
+    -1.56,
+    -5.11,
+    -0.18
+   ],
+   "score": -2.82,
+   "verdict": "unsure"
+  },
+  {
+   "id": "tr229",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "demo/data/gallery/04_coffee.mp4",
+   "signals": [
+    3.72,
+    7.67,
+    -4.34,
+    1.42,
+    -0.36,
+    -2.01
+   ],
+   "score": 1.02,
+   "verdict": "unsure"
+  },
+  {
+   "id": "tr230",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "demo/data/gallery/05_default_juggle.mp4",
+   "signals": [
+    -6.4,
+    -6.41,
+    -7.04,
+    -6.47,
+    -4.87,
+    -5.4
+   ],
+   "score": -6.1,
+   "verdict": "real"
+  },
+  {
+   "id": "tr231",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "notebooks/videos/bedroom.mp4",
+   "signals": [
+    -9.21,
+    -7.5,
+    -7.98,
+    -7.36,
+    -6.58,
+    -8.17
+   ],
+   "score": -7.8,
+   "verdict": "real"
+  },
+  {
+   "id": "tr232",
+   "label": "real",
+   "source": "facebookresearch/sam2",
+   "repo": "https://github.com/facebookresearch/sam2",
+   "file": "sav_dataset/example/sav_000001.mp4",
+   "signals": [
+    -9.62,
+    -10.3,
+    -9.5,
+    -10.29,
+    -9.97,
+    -8.98
+   ],
+   "score": -9.78,
+   "verdict": "real"
+  },
+  {
+   "id": "tr235",
+   "label": "real",
+   "source": "facebookresearch/vggt",
+   "repo": "https://github.com/facebookresearch/vggt",
+   "file": "examples/videos/kitchen.mp4",
+   "signals": [
+    -3.8,
+    -5.82,
+    -3.06,
+    -3.38,
+    -6.07,
+    -4.92
+   ],
+   "score": -4.51,
+   "verdict": "real"
+  },
+  {
+   "id": "tr237",
+   "label": "real",
+   "source": "facebookresearch/vggt",
+   "repo": "https://github.com/facebookresearch/vggt",
+   "file": "examples/videos/room.mp4",
+   "signals": [
+    -7.9,
+    -8.5,
+    -8.77,
+    -7.87,
+    -7.64,
+    -7.97
+   ],
+   "score": -8.11,
+   "verdict": "real"
+  },
+  {
+   "id": "tr238",
+   "label": "real",
+   "source": "facebookresearch/vggt",
+   "repo": "https://github.com/facebookresearch/vggt",
+   "file": "examples/videos/fern.mp4",
+   "signals": [
+    -2.12,
+    -4.34,
+    -2.3,
+    0.71,
+    -4.45,
+    -2.47
+   ],
+   "score": -2.5,
+   "verdict": "unsure"
+  },
+  {
+   "id": "tr239",
+   "label": "real",
+   "source": "ifzhang/ByteTrack",
+   "repo": "https://github.com/ifzhang/ByteTrack",
+   "file": "videos/palace.mp4",
+   "signals": [
+    -9.22,
+    -9.88,
+    -8.78,
+    -9.6,
+    -10.3,
+    -9.95
+   ],
+   "score": -9.62,
+   "verdict": "real"
+  },
+  {
+   "id": "tr240",
+   "label": "real",
+   "source": "hkchengrex/Cutie",
+   "repo": "https://github.com/hkchengrex/Cutie",
+   "file": "examples/example.mp4",
+   "signals": [
+    -7.68,
+    -8.69,
+    -3.57,
+    -7.59,
+    -6.29,
+    -8.23
+   ],
+   "score": -7.01,
+   "verdict": "real"
+  },
+  {
+   "id": "tr241",
+   "label": "real",
+   "source": "rese1f/MovieChat",
+   "repo": "https://github.com/rese1f/MovieChat",
+   "file": "src/video_fragment/output.mp4",
+   "signals": [
+    -1.87,
+    -4.23,
+    -4.49,
+    -3.98,
+    -4.83,
+    -5.19
+   ],
+   "score": -4.1,
+   "verdict": "real"
+  }
+ ]
+}
