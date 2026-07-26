@@ -17,3 +17,7 @@ test('the shipped rule reproduces the published test', async () => {
   }
   assert.deepEqual(tally, { 'ai/ai': 30, 'ai/unsure': 27, 'ai/real': 8, 'real/unsure': 5, 'real/real': 40 });
 });
+test('borderline scores are never turned into an answer', async () => {
+  const { decide } = await load();
+  for (const score of [2, 0, -1, -4]) assert.equal(decide(Array(6).fill(score)).verdict, 'unsure');
+});
