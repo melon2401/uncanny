@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncanny: is this video AI?</title>
+<meta name="description" content="A free Chrome extension that checks the Short, Reel or TikTok you're watching for signs of AI. It runs on your own computer.">
+<meta property="og:title" content="Uncanny: is this video AI?">
+<meta property="og:description" content="Look twice. A free Chrome extension that checks videos for signs of AI, on your own computer.">
+<meta property="og:image" content="https://melon2401.github.io/uncanny/site/img/share.png">
+<link rel="icon" href="site/img/icon128.png">
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="wordmark" href="#top">uncanny</a><span class="tagline">LOOK TWICE.</span>
+  <nav aria-label="Main"><a href="#quiz">Quiz</a><a href="#try">Check a video</a><a href="#results">Test results</a><a href="https://github.com/melon2401/uncanny">GitHub</a></nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="pitch">
+    <h1>Is this video AI?<br>Look twice.</h1>
+    <p>Uncanny is a Chrome extension. Open it beside a YouTube Short, Reel or TikTok and it checks six frames for traces that AI video generators leave behind.</p>
+    <p class="actions"><a class="button" href="#install">Get the extension</a><a class="text" href="#try">or check a video file here</a></p>
+    <dl class="facts">
+      <div><dt>Your videos</dt><dd>never leave your computer</dd></div>
+      <div><dt>Cost</dt><dd>free, no account</dd></div>
+      <div><dt>Track record</dt><dd data-r="headline"></dd></div>
+    </dl>
+  </div>
+  <div class="sheet" id="sheet">
+    <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+    <div id="doll"></div>
+    <div class="beam" id="beam"><output id="tag"></output></div>
+    <label class="slider"><span class="sr">Move the scan line</span><input type="range" id="scan" min="0" max="100" value="50"></label>
+  </div>
+</section>
+
+<section class="quiz" id="quiz">
+  <div class="lead">
+    <h2>Your turn. Real or AI?</h2>
+    <p>These are frames from Uncanny's own test clips. Guess first, then see what it said.</p>
+    <p class="tally" id="tally" role="status"></p>
+  </div>
+  <div class="round">
+    <figure id="frame"><img id="clip" alt=""><div class="wipe" id="wipe"></div></figure>
+    <div class="answer">
+      <div class="guess" id="guess"><button class="button real" data-guess="real">Real</button><button class="button" data-guess="ai">AI</button></div>
+      <div id="reveal" hidden><p class="truth" id="truth"></p><p id="said"></p><p class="source" id="source"></p><button class="button ghost" id="next">Next clip</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="try" id="try">
+  <div class="lead">
+    <h2>Check a video file</h2>
+    <p>This is the extension's detector, running in this page. The first check downloads the 94 MB model, then your browser keeps it. The video itself stays on your computer.</p>
+  </div>
+  <div class="bench">
+    <label class="drop" id="drop"><input type="file" id="file" accept="video/*"><strong>Choose a video</strong><span>or drop one here. MP4 or WebM.</span></label>
+    <div class="out" id="out" hidden>
+      <div class="mini" id="mini"></div>
+      <div class="report">
+        <h3 id="verdict" tabindex="-1"></h3>
+        <p id="reason" role="status"></p>
+        <ol id="strip"></ol>
+        <p class="key" id="key" hidden><span>← looks filmed</span><span>looks generated →</span></p>
+        <button class="button ghost" id="again" hidden>Check another</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="results">
+  <div class="lead">
+    <h2>How often it's right</h2>
+    <p data-r="intro"></p>
+  </div>
+  <div class="proof">
+    <table>
+      <thead><tr><th scope="col">Uncanny said</th><th scope="col">AI clips</th><th scope="col">Real clips</th></tr></thead>
+      <tbody data-r="table"></tbody>
+    </table>
+    <h3>By source</h3>
+    <ul class="bars" data-r="bars"></ul>
+    <h3>What to know before you trust it</h3>
+    <ul class="limits" data-r="limits"></ul>
+    <p><a href="https://github.com/melon2401/uncanny/blob/main/docs/PUBLIC-TEST-2026-12-24.md">Read the full test, with every clip and score</a></p>
+  </div>
+</section>
+
+<section class="how">
+  <div class="lead"><h2>What happens when you press check</h2></div>
+  <ol class="steps">
+    <li><strong>Six frames, about a second apart</strong><span>Taken from the video itself, without captions or buttons on top when the player allows it.</span></li>
+    <li><strong>The middle of each frame, at full size</strong><span>Shrinking a frame blurs away the faint pixel patterns that give generated video away.</span></li>
+    <li><strong>One vision model, six opinions</strong><span><a href="https://github.com/grip-unina/WaveRep-SyntheticVideoDetection">WaveRep</a>, from the University of Naples, scores every frame. I converted it to run in Chrome, cutting it from 346 MB to 94 MB.</span></li>
+    <li><strong>An answer, or an honest shrug</strong><span>If the frames disagree or the signal is weak, Uncanny says it can't tell.</span></li>
+  </ol>
+</section>
+
+<section class="install" id="install">
+  <div class="lead"><h2>Install it</h2><p>It isn't in the Chrome Web Store yet, so this takes about two minutes. You need Chrome 121 or later on a computer.</p></div>
+  <ol class="steps">
+    <li><strong><a href="https://github.com/melon2401/uncanny/archive/refs/heads/main.zip">Download Uncanny</a> and unzip it</strong><span>About 120 MB, because the detector is included.</span></li>
+    <li><strong>Open <code>chrome://extensions</code></strong><span>Turn on Developer mode, in the top right corner.</span></li>
+    <li><strong>Click Load unpacked</strong><span>Choose the folder <code>uncanny-main/apps/extension</code>.</span></li>
+    <li><strong>Play a video and click the Uncanny icon</strong><span>It opens beside the page. Press <em>Check this video</em>.</span></li>
+  </ol>
+</section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://github.com/melon2401">Avantika Menon</a>, a computer science student at the University of Waterloo.</p>
+  <p>The detector is <a href="https://github.com/grip-unina/WaveRep-SyntheticVideoDetection">WaveRep</a> by GRIP-UNINA, used under its non-profit licence. Uncanny gives evidence, not proof. Please don't use it to accuse anyone.</p>
+</footer>
+<script type="module" src="site/site.mjs"></script>
+</body>
+</html>
