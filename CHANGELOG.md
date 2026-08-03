@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0 (2026-12-24)
+
+- The detector runs inside Chrome. No Python, Terminal or separate download.
+- Works on any page with a video, and on video files.
+- New cutoffs with a "can't tell" answer, tested on 110 public clips.
+- Frames are no longer shrunk before checking.
+- New panel and website. The doll follows the scan and ends as the verdict.
+- Removed the experimental motion check from the extension.
+
 ## Unreleased research — 2026-11-24
 
 - Completed combined WaveRep/DINOv3 training and all 23 saved-export checks.
