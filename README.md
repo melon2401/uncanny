@@ -4,7 +4,7 @@ A Chrome extension that checks the video you're watching for signs that it was m
 
 **[Try it in your browser](https://melon2401.github.io/uncanny/)** · [Test results](docs/PUBLIC-TEST-2026-12-24.md)
 
-<img src="docs/images/panel-scanning.png" width="300" alt="The Uncanny side panel halfway through a scan. A paper doll is half human, half machine, split by a blue scan line.">
+<img src="docs/images/button.png" width="560" alt="A small round button beside a video, open to show the answer Looks AI-made, the six frames checked and the signal for each one.">
 
 ## Results
 
@@ -23,7 +23,9 @@ Every clip it called AI was AI (30 of 30, 95% interval 89–100%). The price is 
 1. [Download the repository](https://github.com/melon2401/uncanny/archive/refs/heads/main.zip) and unzip it.
 2. Open `chrome://extensions` and turn on Developer mode.
 3. Click **Load unpacked** and choose `apps/extension`.
-4. Play a video, click the Uncanny icon, and press **Check this video**.
+4. Open a YouTube Short, Reel or TikTok and click the round button beside it. Click the answer to see the details.
+
+On any other page with a video, click the Uncanny icon in Chrome's toolbar.
 
 Needs Chrome 121 or later. It uses the graphics chip through WebGPU when it can. Without one it falls back to the processor, which took about a minute per video on a two-core test machine.
 
@@ -33,6 +35,7 @@ Needs Chrome 121 or later. It uses the graphics chip through WebGPU when it can.
 six frames, 1.1 s apart → centre 504×504 crop, no resizing → WaveRep (ViT-B/14) → mean signal → AI / can't tell / no strong signs
 ```
 
+- **`apps/extension/bubble.mjs`** draws the button beside the video and collects frames. It sends them to one hidden extension page, so the model loads once and every tab shares it.
 - **`apps/extension/engine.mjs`** loads the model and applies the decision rule. The website imports the same file.
 - **The model** is [WaveRep](https://github.com/grip-unina/WaveRep-SyntheticVideoDetection) by GRIP-UNINA. I didn't train it. I converted it to ONNX and quantized it from 346 MB to 94 MB, with signals staying within 0.2 of the original ([script](scripts/convert_model.py)).
 - **Three answers, not two.** The cutoffs were set on separate development clips so that at most 5% of real clips were flagged and at most 5% of AI clips were cleared.
