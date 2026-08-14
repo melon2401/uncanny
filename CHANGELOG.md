@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2026-12-25)
+
+- Replaced the side panel with a small button beside the video. It shows the answer in a few words and opens for details.
+- The model loads once and is shared by every tab.
+
 ## 1.0.0 (2026-12-24)
 
 - The detector runs inside Chrome. No Python, Terminal or separate download.
