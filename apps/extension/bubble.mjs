@@ -1,10 +1,12 @@
 // The button beside the video. Click it to check, click the answer to see why.
 import { makeDoll } from './doll.mjs';
 import css from './bubble.css.mjs';
+import { siteLabel } from './label.mjs';
 
 const VERDICT = {
   ai: { label: 'Looks AI-made', line: 1 },
   real: { label: 'No strong AI signs', line: 0 },
+  lean: { label: 'Leans real', line: 0.2 },
   unsure: { label: "Can't tell", line: 0.5 },
 };
 const SHORT = 48, GAP = 12;
@@ -138,6 +140,13 @@ function judge(current, frames) {
     current.port.postMessage({ frames: frames.map((frame) => frame.data) });
   });
 }
+// The site's own label beats a guess from pixels, so it goes first.
+function withLabel(result, tag) {
+  const verdict = VERDICT[result.verdict], site = { 'www.youtube.com': 'YouTube', 'www.instagram.com': 'Instagram', 'www.tiktok.com': 'TikTok' }[location.hostname] ?? 'This site';
+  if (tag?.kind === 'ai') return { tag, label: 'Labelled as AI', line: 1, reason: `${site} shows "${tag.text}" on this video. That can mean made or edited with AI. Uncanny's own check said: ${verdict.label.toLowerCase().replace(/\bai\b/g, 'AI')}.` };
+  if (tag?.kind === 'camera') return { tag, ...verdict, reason: `${site} says this was captured with a camera. ${result.reason}` };
+  return { ...verdict, reason: result.reason };
+}
 async function check(canScreenshot = false) {
   stop();
   const current = { id: crypto.randomUUID(), page: location.href, cancelled: false };
@@ -162,11 +171,11 @@ async function check(canScreenshot = false) {
     if (current.cancelled) return;
     const result = await judge(current, frames);
     if (current.cancelled) return;
-    last = { frames, result, ...VERDICT[result.verdict] };
+    last = { frames, result, ...withLabel(result, video && siteLabel(video)) };
     fillCard();
     sweep(last.line, 450);
     show('done', last.label);
-    live.textContent = `${last.label}. ${result.reason}`;
+    live.textContent = `${last.label}. ${last.reason}`;
   } catch (error) {
     if (current.cancelled) return;
     last = { label: "Couldn't check this", error: error.message, line: 0 };
@@ -183,11 +192,11 @@ async function check(canScreenshot = false) {
 
 /* Details */
 function fillCard() {
-  const { frames, result, label, error, line } = last;
+  const { frames, result, label, error, line, reason } = last;
   const again = make('button', { className: 'again', type: 'button', textContent: error ? 'Try again' : 'Check again', onclick: () => check() });
   const hide = make('button', { type: 'button', textContent: 'Hide button', title: 'Hidden until you reload the page', onclick: () => { hidden = true; settle(); } });
   const foot = make('div', { className: 'foot' }, make('span', { textContent: 'Evidence, not proof.' }), hide);
-  const body = make('div', { className: 'body' }, make('h2', { textContent: label }), make('p', { textContent: error ?? result.reason }));
+  const body = make('div', { className: 'body' }, make('h2', { textContent: label }), make('p', { textContent: error ?? reason }));
   if (error) { again.style.marginTop = '14px'; body.append(again, foot); card.replaceChildren(body); return; }
   const paper = make('div', { className: 'sheet' });
   const dollBox = make('div');
@@ -219,8 +228,8 @@ function saveSample(truth) {
   const page = new URL(last.frames[0].page);
   if (page.pathname !== '/watch') page.search = '';
   page.hash = '';
-  const { verdict, score, signals, policy } = last.result;
-  const sample = { schema: 1, mode: 'stills', source: page.href, label: truth, capturedAt: new Date().toISOString(), result: { verdict, score, frames: signals, policy }, frames: last.frames };
+  const { verdict, score, signals, corners, policy } = last.result;
+  const sample = { schema: 1, mode: 'stills', source: page.href, label: truth, capturedAt: new Date().toISOString(), result: { verdict, score, frames: signals, corners, policy, siteLabel: last.tag }, frames: last.frames };
   const url = URL.createObjectURL(new Blob([JSON.stringify(sample)], { type: 'application/json' }));
   make('a', { href: url, download: `uncanny-sample-${Date.now()}.json` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
