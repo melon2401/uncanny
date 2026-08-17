@@ -9,3 +9,8 @@ test("reads the labels sites put on AI video", async () => {
   for (const text of ['AI', 'ⓘ AI']) assert.equal(kindOf(text, 'www.youtube.com'), 'ai');
   assert.equal(kindOf('Captured with a camera', 'www.youtube.com'), 'camera');
 });
+test('ignores captions and comments that only mention AI', async () => {
+  const { kindOf } = await load();
+  for (const text of ['Is this AI?', '#ai', 'not AI-generated', 'made with AI lol', 'AI info below']) assert.equal(kindOf(text, 'www.youtube.com'), undefined, text);
+  assert.equal(kindOf('AI', 'www.instagram.com'), undefined);
+});
