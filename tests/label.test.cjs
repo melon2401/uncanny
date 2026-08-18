@@ -14,3 +14,12 @@ test('ignores captions and comments that only mention AI', async () => {
   for (const text of ['Is this AI?', '#ai', 'not AI-generated', 'made with AI lol', 'AI info below']) assert.equal(kindOf(text, 'www.youtube.com'), undefined, text);
   assert.equal(kindOf('AI', 'www.instagram.com'), undefined);
 });
+test('ignores labels that belong to another post', async () => {
+  const { belongs } = await load();
+  const video = { left: 300, right: 700, top: 0, bottom: 700 };
+  assert.ok(belongs({ left: 320, top: 640, width: 30, height: 18 }, video));
+  assert.ok(belongs({ left: 320, top: 760, width: 60, height: 18 }, video));
+  assert.ok(!belongs({ left: 760, top: 300, width: 30, height: 18 }, video));
+  assert.ok(!belongs({ left: 320, top: 1200, width: 30, height: 18 }, video));
+  assert.ok(!belongs({ left: 320, top: 640, width: 0, height: 0 }, video));
+});
