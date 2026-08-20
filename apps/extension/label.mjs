@@ -23,7 +23,7 @@ export function siteLabel(video) {
     if (data.length > 60 || !parentElement) continue;
     const kind = kindOf(data, location.hostname);
     if (!kind || found[kind] || !belongs(parentElement.getBoundingClientRect(), box)) continue;
-    if (getComputedStyle(parentElement).visibility !== 'hidden') found[kind] = data.trim();
+    if (getComputedStyle(parentElement).visibility !== 'hidden') found[kind] = data.replace(/^[^\p{L}\p{N}]+/u, '').trim();
   }
   return found.ai ? { kind: 'ai', text: found.ai } : found.camera ? { kind: 'camera', text: found.camera } : undefined;
 }

@@ -6,7 +6,7 @@ import { siteLabel } from './label.mjs';
 const VERDICT = {
   ai: { label: 'Looks AI-made', line: 1 },
   real: { label: 'No strong AI signs', line: 0 },
-  lean: { label: 'Leans real', line: 0.2 },
+  few: { label: 'Few AI signs', line: 0.2 },
   unsure: { label: "Can't tell", line: 0.5 },
 };
 const SHORT = 48, GAP = 12;

@@ -55,14 +55,22 @@ export function load(onProgress) {
   return loading;
 }
 
-async function toTensor(src) {
-  const image = await createImageBitmap(await (await fetch(src)).blob());
+// Five squares per frame: the middle, then the corners. A side of 560 px or less has only one position.
+export function squares(width, height) {
+  const along = (side) => (side > 560 ? [0, 1] : [0]);
+  if (width <= 560 && height <= 560) return [[0.5, 0.5]];
+  return [[0.5, 0.5], ...along(width).flatMap((x) => along(height).map((y) => [x, y]))];
+}
+
+function toTensor(image, [x, y]) {
   const canvas = new OffscreenCanvas(SIDE, SIDE);
   const context = canvas.getContext('2d', { willReadFrequently: true });
-  // A centre crop with no resizing: resizing would blur the traces the model looks for.
+  // Cut out at full size: resizing would blur the traces the model looks for.
   context.fillStyle = '#000';
   context.fillRect(0, 0, SIDE, SIDE);
-  context.drawImage(image, Math.trunc((SIDE - image.width) / 2), Math.trunc((SIDE - image.height) / 2));
+  const left = image.width > SIDE ? -Math.round((image.width - SIDE) * x) : Math.trunc((SIDE - image.width) / 2);
+  const top = image.height > SIDE ? -Math.round((image.height - SIDE) * y) : Math.trunc((SIDE - image.height) / 2);
+  context.drawImage(image, left, top);
   const { data } = context.getImageData(0, 0, SIDE, SIDE);
   const pixels = new Float32Array(3 * SIDE * SIDE);
   let sum = 0;
@@ -73,35 +81,54 @@ async function toTensor(src) {
       pixels[c * SIDE * SIDE + i] = (value / 255 - MEAN[c]) / STD[c];
     }
   }
-  image.close();
   return { tensor: new ort.Tensor('float32', pixels, [1, 3, SIDE, SIDE]), brightness: sum / (3 * SIDE * SIDE) };
 }
 
-// Frames are JPEG data URLs or blob URLs. Calls onFrame(index, signal) as each one finishes.
+// Frames are JPEG data URLs or blob URLs. Calls onFrame(index, middleSignal) as each frame finishes.
 export async function analyze(frames, { onProgress, onFrame, cancelled } = {}) {
   const { session, device } = await load(onProgress);
-  const signals = [];
+  const signals = [], corners = [];
   let dark = 0;
+  const run = async (tensor) => (await session.run({ pixels: tensor })).logit.data[0];
   for (const [index, src] of frames.entries()) {
-    if (cancelled?.()) throw new Error('Cancelled.');
-    const { tensor, brightness } = await toTensor(src);
+    const image = await createImageBitmap(await (await fetch(src)).blob());
+    const [middle, ...rest] = squares(image.width, image.height);
+    const { tensor, brightness } = toTensor(image, middle);
     dark += brightness < 6;
-    const output = await session.run({ pixels: tensor });
-    signals.push(output.logit.data[0]);
+    if (cancelled?.()) throw new Error('Cancelled.');
+    signals.push(await run(tensor));
+    // Corners on every other frame. Neighbouring frames look alike, so more would add little.
+    if (index % 2 === 0 && rest.length) {
+      const row = [];
+      for (const square of rest) {
+        if (cancelled?.()) throw new Error('Cancelled.');
+        row.push(await run(toTensor(image, square).tensor));
+      }
+      corners.push(row);
+    }
+    image.close();
     onFrame?.(index, signals[index]);
   }
-  if (dark >= 3) return { verdict: 'unsure', score: 0, signals, device, reason: 'The frames came out black. Some players block capture.' };
-  return { ...decide(signals), signals, device };
+  if (dark >= 3) return { verdict: 'unsure', score: 0, signals, corners, device, reason: 'The frames came out black. Some players block capture.' };
+  return { ...decide(signals, corners), signals, corners, device };
 }
 
-// Fixed on development clips before the test clips were opened. See docs/PUBLIC-TEST-2026-12-24.md.
+// How these were chosen, and what they cost: docs/PUBLIC-TEST-2026-12-25.md.
 export const AI_ABOVE = 2;
+export const FEW_BELOW = -1.5;
 export const CLEAR_BELOW = -4;
 
-export function decide(signals) {
-  const score = signals.reduce((sum, value) => sum + value, 0) / signals.length;
-  const policy = 'signal-mean-v2';
-  if (score > AI_ABOVE) return { verdict: 'ai', score, policy, reason: 'The frames carry traces AI generators leave behind. In testing, all 30 clips flagged like this were AI.' };
-  if (score < CLEAR_BELOW) return { verdict: 'real', score, policy, reason: "That isn't proof it's real. In testing, 8 of 65 AI clips got this answer too." };
+// signals: the middle square of each frame. corners: one row per sampled frame, one column per corner.
+export function combine(signals, corners = []) {
+  const mean = (list) => list.reduce((sum, value) => sum + value, 0) / list.length;
+  const columns = corners.length ? corners[0].map((_, i) => mean(corners.map((row) => row[i]))) : [];
+  return mean([mean(signals), ...columns]);
+}
+
+export function decide(signals, corners) {
+  const score = combine(signals, corners), policy = 'whole-frame-v3';
+  if (score > AI_ABOVE) return { verdict: 'ai', score, policy, reason: 'The frames carry traces AI generators leave behind. In testing, 27 of 29 clips flagged like this were AI.' };
+  if (score < CLEAR_BELOW) return { verdict: 'real', score, policy, reason: "That isn't proof it's real. In testing, 15 of 94 AI clips got this answer too." };
+  if (score < FEW_BELOW) return { verdict: 'few', score, policy, reason: 'Real Shorts and Reels often land here, but so did 26 of 94 AI clips in testing. Treat it as a maybe.' };
   return { verdict: 'unsure', score, policy, reason: 'The signal is too weak or mixed to call. Heavy compression often causes this.' };
 }
