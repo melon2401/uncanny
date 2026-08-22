@@ -52,7 +52,7 @@ if (!calm) {
 }
 
 /* Test numbers come from the published report, so the page can't drift from it. */
-const report = await (await fetch('docs/reports/public-test-2026-12-24.json')).json();
+const report = await (await fetch('docs/reports/public-test-2026-12-25.json')).json();
 const clips = report.clips;
 const count = (label, verdict) => clips.filter((c) => c.label === label && (!verdict || c.verdict === verdict)).length;
 const [ai, real] = [count('ai'), count('real')];
@@ -61,20 +61,21 @@ const fill = (name, build) => { const node = document.querySelector(`[data-r="${
 const make = (tagName, props = {}, ...children) => { const node = Object.assign(document.createElement(tagName), props); node.append(...children); return node; };
 
 fill('headline', `right ${count('ai', 'ai')} of ${flagged} times it said "AI"`);
-fill('intro', `${clips.length} clips it had never been tuned on: ${ai} from eight AI video generators and ${real} filmed with cameras. All were compressed the way a social app would.`);
-const NAMES = [['ai', 'Looks AI-made'], ['unsure', "Can't tell"], ['real', 'No strong AI signs']];
-fill('table', NAMES.map(([verdict, name]) => make('tr', {}, make('th', { scope: 'row', textContent: name }), ...['ai', 'real'].map((label) => make('td', { className: verdict !== 'unsure' && verdict !== label ? 'bad' : '' }, String(count(label, verdict)), make('small', { textContent: ` of ${count(label)}` }))))));
-const GENERATORS = { 'lumiere': 'Google Lumiere', 'pyramid-flow': 'Pyramid Flow', 'wan2.1': 'Wan 2.1', 'skyreels2': 'SkyReels V2', 'self-forcing': 'Self Forcing', 'kandinsky5': 'Kandinsky 5', 'cogvideox': 'CogVideoX', 'infinitystar': 'InfinityStar' };
+fill('intro', `${clips.length} clips it hadn't seen: ${ai} from eight AI video projects and ${real} filmed with cameras. All were compressed the way a social app would.`);
+const NAMES = [['ai', 'Looks AI-made'], ['unsure', "Can't tell"], ['few', 'Few AI signs'], ['real', 'No strong AI signs']];
+fill('table', NAMES.map(([verdict, name]) => make('tr', {}, make('th', { scope: 'row', textContent: name }), ...['ai', 'real'].map((label) => make('td', { className: ['ai', 'real'].includes(verdict) && verdict !== label ? 'bad' : '' }, String(count(label, verdict)), make('small', { textContent: ` of ${count(label)}` }))))));
+const GENERATORS = { 'ovi': 'Ovi', 'contentv': 'ContentV', 'omni-avatar': 'OmniAvatar', 'klingavatar': 'KlingAvatar', 'HunyuanVideo-Avatar': 'Hunyuan Avatar', 'hunyuancustom': 'HunyuanCustom', 'hunyuan-gamecraft': 'GameCraft', 'ali-vilab': 'VACE' };
 const rows = Object.entries(GENERATORS).map(([source, name]) => ({ name, set: clips.filter((c) => c.source === source), right: 'ai' })).sort((a, b) => b.set.filter((c) => c.verdict === 'ai').length / b.set.length - a.set.filter((c) => c.verdict === 'ai').length / a.set.length);
 rows.push({ name: 'Real footage', set: clips.filter((c) => c.label === 'real'), right: 'real' });
 fill('bars', rows.map(({ name, set, right }) => {
-  const share = (verdict) => set.filter((c) => c.verdict === verdict).length;
+  const share = (...verdicts) => set.filter((c) => verdicts.includes(c.verdict)).length, middle = share('unsure', 'few');
   const part = (className, n) => { const node = make('span', { className }); node.style.width = `${(n / set.length) * 100}%`; return node; };
-  return make('li', { className: right === 'real' ? 'r' : '', title: `${share(right)} right, ${share('unsure')} can't tell, ${set.length - share(right) - share('unsure')} wrong` }, make('span', { textContent: name }), make('span', { className: 'track' }, part('hit', share(right)), part('shrug', share('unsure'))), make('span', { className: 'n', textContent: `${share(right)}/${set.length}` }));
+  return make('li', { className: right === 'real' ? 'r' : '', title: `${share(right)} right, ${middle} unclear, ${set.length - share(right) - middle} wrong` }, make('span', { textContent: name }), make('span', { className: 'track' }, part('hit', share(right)), part('shrug', middle)), make('span', { className: 'n', textContent: `${share(right)}/${set.length}` }));
 }));
 fill('limits', [
-  `It misses things. ${count('ai', 'real')} of ${ai} AI clips came back as "no strong AI signs", so that answer never means a video is real.`,
-  'Crisp professional footage can fool it. In an earlier check with a slightly looser cutoff, it wrongly flagged 10 of 41 real stock clips, most of them filmed in 4K.',
+  `${count('ai', 'real')} of ${ai} AI clips came back as "no strong AI signs", so that answer never means a video is real.`,
+  `It misses most AI. It caught ${count('ai', 'ai')} of ${ai}.`,
+  'It can be wrong about real videos. An earlier version wrongly flagged 4 of 30 real Shorts and Reels. This one flagged 1 of the same 30.',
   'These clips came from research projects, compressed to imitate social media. They are not a sample of what is in your feed.',
 ].map((text) => make('li', { textContent: text })));
 
@@ -89,7 +90,7 @@ const ROUNDS = [
   ['ta105', 'ai', 'Syrup being poured onto a pancake', 'Made with Self Forcing'],
   ['ta131', 'ai', 'A close-up of an eye in front of ruins', 'Made with CogVideoX'],
 ];
-const SAID = { ai: 'Uncanny said it looks AI-made', real: 'Uncanny found no strong AI signs', unsure: "Uncanny couldn't tell" };
+const SAID = { ai: 'Uncanny said it looks AI-made', real: 'Uncanny found no strong AI signs', few: 'Uncanny found few AI signs', unsure: "Uncanny couldn't tell" };
 const score = { you: 0, it: 0, shrug: 0 };
 let round = 0;
 
@@ -102,22 +103,23 @@ function deal() {
   $('tally').textContent = round ? tally() : `clip 1 of ${ROUNDS.length}`;
   if (ROUNDS[round + 1]) new Image().src = `site/img/${ROUNDS[round + 1][0]}.webp`;
 }
-const tally = () => `clip ${Math.min(round + 1, ROUNDS.length)} of ${ROUNDS.length}\nyou      ${score.you} right\nuncanny  ${score.it} right, ${score.shrug} can't tell`;
+const tally = () => `clip ${Math.min(round + 1, ROUNDS.length)} of ${ROUNDS.length}\nyou      ${score.you} right\nuncanny  ${score.it} right, ${score.shrug} unclear`;
 
 $('guess').addEventListener('click', (event) => {
   const guess = event.target.dataset.guess;
   if (!guess) return;
   const [id, truth, , source] = ROUNDS[round];
-  const { verdict, score: signal } = clips.find((c) => c.id === id);
+  const { verdict, score: signal } = report.quiz.find((c) => c.id === id);
   score.you += guess === truth;
   score.it += verdict === truth;
-  score.shrug += verdict === 'unsure';
+  const unclear = verdict === 'unsure' || verdict === 'few';
+  score.shrug += unclear;
   $('wipe').classList.remove('go');
   void $('wipe').offsetWidth;
   $('wipe').classList.add('go');
   $('truth').className = `truth ${truth === 'ai' ? 'ai' : 'is-real'}`;
   $('truth').textContent = `${guess === truth ? 'Yes' : 'No'}, it's ${truth === 'ai' ? 'AI' : 'real'}.`;
-  $('said').textContent = `${SAID[verdict]} (${signal > 0 ? '+' : ''}${signal.toFixed(1)})${verdict === 'unsure' ? '.' : verdict === truth ? ', which is right.' : ', which is wrong.'}`;
+  $('said').textContent = `${SAID[verdict]} (${signal > 0 ? '+' : ''}${signal.toFixed(1)})${unclear ? '.' : verdict === truth ? ', which is right.' : ', which is wrong.'}`;
   $('source').textContent = `${source}.`;
   $('tally').textContent = tally();
   $('next').textContent = round + 1 < ROUNDS.length ? 'Next clip' : 'Play again';
@@ -135,7 +137,7 @@ deal();
 
 /* Check a file, with the extension's own engine. It only loads when someone uses it. */
 const mini = makeDoll($('mini'));
-const VERDICT = { ai: ['Looks AI-made.', 1], real: ['No strong AI signs.', 0], unsure: ["Can't tell from this one.", 0.5] };
+const VERDICT = { ai: ['Looks AI-made.', 1], real: ['No strong AI signs.', 0], few: ['Few AI signs.', 0.2], unsure: ["Can't tell from this one.", 0.5] };
 let busy = false;
 
 async function checkFile(file) {
