@@ -2,21 +2,22 @@
 
 A Chrome extension that checks the video you're watching for signs that it was made by AI. It runs on your own computer: no server, no account, no uploads.
 
-**[Try it in your browser](https://melon2401.github.io/uncanny/)** · [Test results](docs/PUBLIC-TEST-2026-12-24.md)
+**[Try it in your browser](https://melon2401.github.io/uncanny/)** · [Test results](docs/PUBLIC-TEST-2026-12-25.md)
 
 <img src="docs/images/button.png" width="560" alt="A small round button beside a video, open to show the answer Looks AI-made, the six frames checked and the signal for each one.">
 
 ## Results
 
-110 clips the detector was never tuned on: 65 from eight AI video generators and 45 filmed with cameras, all compressed the way a social app would and captured through Chrome.
+175 clips it hadn't seen: 94 from eight AI video projects and 81 filmed with cameras, all compressed the way a social app would and captured through Chrome.
 
 | Uncanny said | AI clips | Real clips |
 | --- | ---: | ---: |
-| Looks AI-made | 30 | **0** |
-| Can't tell | 27 | 5 |
-| No strong AI signs | **8** | 40 |
+| Looks AI-made | 27 | **2** |
+| Can't tell | 26 | 3 |
+| Few AI signs | 26 | 6 |
+| No strong AI signs | **15** | 70 |
 
-Every clip it called AI was AI (30 of 30, 95% interval 89–100%). The price is that it often says it can't tell, and it missed 8 of 65. "No strong AI signs" never means a video is real.
+When it says AI, it's usually right (27 of 29, 95% interval 78–98%). But it catches only 27 of 94, so any other answer never means a video is real. The AI cutoff was adjusted once after scoring; the [write-up](docs/PUBLIC-TEST-2026-12-25.md) says why.
 
 ## Install
 
@@ -27,18 +28,19 @@ Every clip it called AI was AI (30 of 30, 95% interval 89–100%). The price is 
 
 On any other page with a video, click the Uncanny icon in Chrome's toolbar.
 
-Needs Chrome 121 or later. It uses the graphics chip through WebGPU when it can. Without one it falls back to the processor, which took about a minute per video on a two-core test machine.
+Needs Chrome 121 or later. It uses the graphics chip through WebGPU when it can. Without one it falls back to the processor, which can take a few minutes per video.
 
 ## How it works
 
 ```
-six frames, 1.1 s apart → centre 504×504 crop, no resizing → WaveRep (ViT-B/14) → mean signal → AI / can't tell / no strong signs
+six frames, 1.1 s apart → up to five 504×504 squares, no resizing → WaveRep (ViT-B/14) → mean signal → answer
 ```
 
 - **`apps/extension/bubble.mjs`** draws the button beside the video and collects frames. It sends them to one hidden extension page, so the model loads once and every tab shares it.
 - **`apps/extension/engine.mjs`** loads the model and applies the decision rule. The website imports the same file.
 - **The model** is [WaveRep](https://github.com/grip-unina/WaveRep-SyntheticVideoDetection) by GRIP-UNINA. I didn't train it. I converted it to ONNX and quantized it from 346 MB to 94 MB, with signals staying within 0.2 of the original ([script](scripts/convert_model.py)).
-- **Three answers, not two.** The cutoffs were set on separate development clips so that at most 5% of real clips were flagged and at most 5% of AI clips were cleared.
+- **The site's own label comes first.** If YouTube, Instagram or TikTok already marks the video as AI, `label.mjs` finds the tag and the button says so.
+- **The whole frame, not just the middle.** Version 1.1 wrongly called 4 of 30 real Shorts and Reels AI. Adding the corners brought that down to 1.
 
 ### What I tried that didn't make it
 
