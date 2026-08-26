@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 (2026-12-25)
+
+- Checks the corners of the frame as well as the middle. On 30 real Shorts and Reels, wrong "AI" answers went from 4 to 1 and "can't tell" from 19 to 2.
+- New answer, "Few AI signs", for videos that used to come back as "can't tell".
+- Shows the label when YouTube, Instagram or TikTok already marks a video as AI.
+- Tested on 175 new public clips. It catches fewer AI clips than 1.1 did on the same set (27 against 34).
+
 ## 1.1.0 (2026-12-25)
 
 - Replaced the side panel with a small button beside the video. It shows the answer in a few words and opens for details.
