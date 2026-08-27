@@ -51,6 +51,20 @@ if (!calm) {
   });
 }
 
+/* The wall. The same scan line names the generator behind each frame. */
+const MADE_WITH = ['Veo 3', 'Marey', 'Seedance 1 Pro', 'Kling 2.1', 'Runway Gen-3 Alpha', 'Luma Ray 2', 'Marey', 'Seedance 1 Pro', 'Veo 2', 'Marey', 'Veo 3.1', 'Seedance 1 Pro', 'Pika 2.2', 'Seedance 1 Pro', 'Veo 3', 'Marey', 'Wan 2.1', 'Seedance 1 Pro', 'Marey', 'Kling 2.1', 'Luma Ray 2', 'Marey', 'Seedance 1 Pro', 'Marey'];
+const wall = $('wall'), wallScan = $('wall-scan');
+MADE_WITH.forEach((name, i) => {
+  $('tiles').append(Object.assign(new Image(368, 230), { src: `site/img/wall/${String(i + 1).padStart(2, '0')}.webp`, alt: `AI-made frame, ${name}`, loading: 'lazy' }));
+  $('names').append(Object.assign(document.createElement('span'), { textContent: name }));
+});
+const sweepWall = (x) => { wall.style.setProperty('--x', `${x * 100}%`); wallScan.value = Math.round(x * 100); };
+for (const type of ['pointermove', 'pointerdown']) wall.addEventListener(type, (event) => {
+  const box = wall.getBoundingClientRect();
+  sweepWall(Math.min(1, Math.max(0, (event.clientX - box.left) / box.width)));
+});
+wallScan.addEventListener('input', () => sweepWall(wallScan.value / 100));
+
 /* Test numbers come from the published report, so the page can't drift from it. */
 const report = await (await fetch('docs/reports/public-test-2026-12-25.json')).json();
 const clips = report.clips;
