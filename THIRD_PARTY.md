@@ -31,3 +31,5 @@ DINOv3 features; it does not fine-tune the foundation model.
 - **WaveRep G4** (`apps/extension/model/`): GRIP-UNINA, University of Naples Federico II. Modified: converted to ONNX and quantized. Non-profit and informational use only; see `LICENSE-WaveRep.txt` beside the model.
 - **ONNX Runtime Web 1.31.1** (`apps/extension/runtime/`): Microsoft, MIT.
 - **Quiz images** (`site/img/`): single frames from the public demo material of SAM 2, Pyramid Flow, InfinityStar, Self Forcing and CogVideoX, shown to discuss the test. Sources are listed in the test report.
+- The website's wall of AI-made frames comes from [Rapidata](https://huggingface.co/Rapidata)'s
+  text-to-video preference sets, Apache 2.0. Frames were cropped and recompressed.
