@@ -19,6 +19,7 @@
 </header>
 
 <main id="main">
+<div class="backdrop" aria-hidden="true"><div class="lit"></div></div>
 <section class="hero" id="top">
   <div class="pitch">
     <h1>Is this video AI?<br>Look twice.</h1>
@@ -29,25 +30,13 @@
       <div><dt>Cost</dt><dd>free, no account</dd></div>
       <div><dt>Track record</dt><dd data-r="headline"></dd></div>
     </dl>
+    <p class="aside">Every frame behind this page was made by AI. None of it was filmed.</p>
   </div>
   <div class="sheet" id="sheet">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
     <div id="doll"></div>
     <div class="beam" id="beam"><output id="tag"></output></div>
     <label class="slider"><span class="sr">Move the scan line</span><input type="range" id="scan" min="0" max="100" value="50"></label>
-  </div>
-</section>
-
-<section class="made" id="made">
-  <div class="lead">
-    <h2>None of these were filmed.</h2>
-    <p>Every frame came from an AI video generator. Move across them to see which one.</p>
-  </div>
-  <div class="wall" id="wall">
-    <div class="tiles" id="tiles"></div>
-    <div class="tiles names" id="names"></div>
-    <div class="beam"></div>
-    <label class="slider"><span class="sr">Move the scan line to name each generator</span><input type="range" id="wall-scan" min="0" max="100" value="34"></label>
   </div>
 </section>
 
