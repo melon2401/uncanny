@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Uncanny",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Look twice. Checks the video you're watching for signs that it was made by AI, on your own computer.",
   "permissions": [
     "activeTab",

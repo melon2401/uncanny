@@ -88,13 +88,14 @@ function toTensor(image, [x, y]) {
 export async function analyze(frames, { onProgress, onFrame, cancelled } = {}) {
   const { session, device } = await load(onProgress);
   const signals = [], corners = [];
-  let dark = 0;
+  let dark = 0, shortSide = Infinity;
   const run = async (tensor) => (await session.run({ pixels: tensor })).logit.data[0];
   for (const [index, src] of frames.entries()) {
     const image = await createImageBitmap(await (await fetch(src)).blob());
     const [middle, ...rest] = squares(image.width, image.height);
     const { tensor, brightness } = toTensor(image, middle);
     dark += brightness < 6;
+    shortSide = Math.min(shortSide, image.width, image.height);
     if (cancelled?.()) throw new Error('Cancelled.');
     signals.push(await run(tensor));
     // Corners on every other frame. Neighbouring frames look alike, so more would add little.
@@ -110,13 +111,15 @@ export async function analyze(frames, { onProgress, onFrame, cancelled } = {}) {
     onFrame?.(index, signals[index]);
   }
   if (dark >= 3) return { verdict: 'unsure', score: 0, signals, corners, device, reason: 'The frames came out black. Some players block capture.' };
-  return { ...decide(signals, corners), signals, corners, device };
+  return { ...decide(signals, corners, shortSide), signals, corners, device };
 }
 
 // How these were chosen, and what they cost: docs/PUBLIC-TEST-2026-12-25.md.
 export const AI_ABOVE = 2;
 export const FEW_BELOW = -1.5;
 export const CLEAR_BELOW = -4;
+// Below this many pixels, compression hides so much that a low signal says nothing. See docs/BENCHMARK-CURRENT-GENERATORS.md.
+export const SMALL = 600;
 
 // signals: the middle square of each frame. corners: one row per sampled frame, one column per corner.
 export function combine(signals, corners = []) {
@@ -125,9 +128,10 @@ export function combine(signals, corners = []) {
   return mean([mean(signals), ...columns]);
 }
 
-export function decide(signals, corners) {
-  const score = combine(signals, corners), policy = 'whole-frame-v3';
+export function decide(signals, corners, shortSide = Infinity) {
+  const score = combine(signals, corners), policy = 'whole-frame-v4';
   if (score > AI_ABOVE) return { verdict: 'ai', score, policy, reason: 'The frames carry traces AI generators leave behind. In testing, 27 of 29 clips flagged like this were AI.' };
+  if (shortSide < SMALL && score < FEW_BELOW) return { verdict: 'unsure', score, policy, reason: 'This video is too small to rule out AI. If you can, raise the quality to 720p or more and check again.' };
   if (score < CLEAR_BELOW) return { verdict: 'real', score, policy, reason: "That isn't proof it's real. In testing, 15 of 94 AI clips got this answer too." };
   if (score < FEW_BELOW) return { verdict: 'few', score, policy, reason: 'Real Shorts and Reels often land here, but so did 26 of 94 AI clips in testing. Treat it as a maybe.' };
   return { verdict: 'unsure', score, policy, reason: 'The signal is too weak or mixed to call. Heavy compression often causes this.' };

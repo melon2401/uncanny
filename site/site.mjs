@@ -80,6 +80,7 @@ fill('limits', [
   `${count('ai', 'real')} of ${ai} AI clips came back as "no strong AI signs", so that answer never means a video is real.`,
   `It misses most AI. It caught ${count('ai', 'ai')} of ${ai}.`,
   'It can be wrong about real videos. An earlier version wrongly flagged 4 of 30 real Shorts and Reels. This one flagged 1 of the same 30.',
+  'Heavy compression hides the traces. On clips from 12 current generators it caught 76 of 101 original files, but only 4 of 101 copies compressed like a messaging app.',
   'These clips came from research projects, compressed to imitate social media. They are not a sample of what is in your feed.',
 ].map((text) => make('li', { textContent: text })));
 
