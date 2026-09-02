@@ -36,6 +36,13 @@ test('scores on a cutoff get the weaker answer', async () => {
   assert.equal(decide([-1.5]).verdict, 'unsure');
   assert.equal(decide([-4]).verdict, 'few');
 });
+test('small videos are never cleared', async () => {
+  const { decide } = await load();
+  assert.equal(decide([-9], [], 478).verdict, 'unsure');
+  assert.equal(decide([-2], [], 478).verdict, 'unsure');
+  assert.equal(decide([9], [], 478).verdict, 'ai');
+  assert.equal(decide([-9], [], 608).verdict, 'real');
+});
 test('small frames are not checked twice', async () => {
   const { squares } = await loadSquares();
   assert.equal(squares(1080, 1920).length, 5);
