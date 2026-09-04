@@ -8,7 +8,16 @@ A Chrome extension that checks the video you're watching for signs that it was m
 
 ## Results
 
-175 clips it hadn't seen: 94 from eight AI video projects and 81 filmed with cameras, all compressed the way a social app would and captured through Chrome.
+**Current generators.** On [an open benchmark](docs/BENCHMARK-CURRENT-GENERATORS.md) of 12 of them, including Veo 3, Kling 3 and Seedance 2:
+
+| | Original files | Copies compressed like a messaging app |
+| --- | ---: | ---: |
+| AI clips caught | **76 of 101** | 4 of 101 |
+| Real clips wrongly flagged | **0 of 100** | 0 of 100 |
+
+Heavy compression wipes out most of what it looks for. A video in your feed is usually somewhere in between.
+
+**Research demos, compressed like social media.** 175 clips it hadn't seen: 94 from eight AI video projects and 81 filmed with cameras, all compressed the way a social app would and captured through Chrome. These were scored with 1.2.0. Since 1.2.1 the smaller ones get "can't tell" instead of a low answer.
 
 | Uncanny said | AI clips | Real clips |
 | --- | ---: | ---: |

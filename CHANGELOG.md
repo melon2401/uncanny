@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 (2026-12-25)
+
+- Videos under 600 pixels on the short side are no longer cleared. They get "can't tell" and advice to raise the quality.
+- Tested on 12 current generators, including Veo 3 and Kling 3: 76 of 101 AI clips caught and 0 of 100 real clips flagged on original files, 4 of 101 caught on messenger copies.
+- Tried retraining the detector. It did worse on outside data, so the model is unchanged.
+
 ## 1.2.0 (2026-12-25)
 
 - Checks the corners of the frame as well as the middle. On 30 real Shorts and Reels, wrong "AI" answers went from 4 to 1 and "can't tell" from 19 to 2.
