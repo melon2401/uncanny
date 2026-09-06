@@ -2,12 +2,13 @@
 import { makeDoll } from './doll.mjs';
 import css from './bubble.css.mjs';
 import { siteLabel } from './label.mjs';
+import { pageTheme } from './theme.mjs';
 
 const VERDICT = {
-  ai: { label: 'Looks AI-made', line: 1 },
-  real: { label: 'No strong AI signs', line: 0 },
-  few: { label: 'Few AI signs', line: 0.2 },
-  unsure: { label: "Can't tell", line: 0.5 },
+  ai: { label: 'Looks AI-made', line: 1, ring: 'red' },
+  real: { label: 'No strong AI signs', line: 0, ring: 'green' },
+  few: { label: 'Few AI signs', line: 0, ring: 'green' },
+  unsure: { label: "Can't tell", line: 0.5, ring: 'yellow' },
 };
 const SHORT = 48, GAP = 12;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -42,11 +43,11 @@ for (const [key, value] of Object.entries({ d: 'M1 3l4 4 4-4', fill: 'none', str
 arrow.append(stroke);
 words.append(arrow);
 
-let video, key, job, last, hidden = false, manual = false, shift = { x: 0, y: 0 };
+let video, key, job, last, off = false, hidden = false, manual = false, shift = { x: 0, y: 0 };
 
 /* Where it sits */
 function wanted() {
-  if (hidden || document.fullscreenElement) return undefined;
+  if (off || hidden || document.fullscreenElement) return undefined;
   // On YouTube's home and search pages every thumbnail is a video. Skip those.
   if (/(^|\.)youtube\.com$/.test(location.hostname) && !/^\/(shorts\/|watch)/.test(location.pathname)) return undefined;
   let best, most = 60000;
@@ -68,23 +69,26 @@ function settle() {
   const x = Math.min(innerWidth - SHORT - 8, Math.max(8, (outside ? box.right + GAP : box.right - SHORT - GAP) + shift.x));
   const y = Math.min(innerHeight - SHORT - 8, Math.max(8, Math.max(box.top, 0) + Math.min(90, box.height * 0.14) + shift.y));
   root.classList.toggle('left', innerWidth - x < 330);
+  root.classList.toggle('light', pageTheme() === 'light');
   root.style.left = `${x}px`;
   root.style.top = `${card.hidden ? y : Math.max(8, Math.min(y, innerHeight - root.offsetHeight - 8))}px`;
 }
 
 /* What it says */
-function show(state, message) {
-  root.className = `${state}${root.classList.contains('left') ? ' left' : ''}${card.hidden ? '' : ' open'} root`;
-  words.hidden = !message;
-  arrow.style.display = state === 'done' ? '' : 'none';
+// Only an AI answer gets words. Everything else is the colour of the ring, with the words on hover.
+function show(state, message, ring = '') {
+  const keep = ['left', 'light'].filter((name) => root.classList.contains(name));
+  root.className = ['root', state, ring, ...keep, card.hidden ? '' : 'open'].filter(Boolean).join(' ');
+  words.hidden = ring !== 'red';
   text.textContent = message ?? '';
+  hint.textContent = message ?? 'Is this AI?';
   pill.ariaLabel = state === 'done' ? `${message}. ${card.hidden ? 'Show' : 'Hide'} details` : state === 'busy' ? 'Stop checking' : 'Check this video with Uncanny';
   if (state === 'done') pill.ariaExpanded = String(!card.hidden); else pill.removeAttribute('aria-expanded');
 }
-const sweep = (line, ms) => face.scanTo(line, ms, (at) => { beam.style.transform = `translateX(${at * 42}px)`; });
+const sweep = (line, ms) => face.scanTo(line, ms, (at) => { beam.style.transform = `translateX(${at * 40}px)`; });
 function open(yes) {
   card.hidden = !yes;
-  if (last) show('done', last.label);
+  if (last) show('done', last.label, last.ring);
   settle();
 }
 function reset() {
@@ -93,8 +97,10 @@ function reset() {
   card.hidden = true;
   card.replaceChildren();
   sweep(0);
+  progress(0);
   show('idle');
 }
+const progress = (share) => root.style.setProperty('--done', `${Math.round(share * 100)}%`);
 function stop() {
   if (!job) return;
   job.cancelled = true;
@@ -134,16 +140,21 @@ function judge(current, frames) {
     current.port.onMessage.addListener((message) => {
       if (message.error) reject(new Error(message.error));
       else if (message.result) resolve(message.result);
-      else if (!current.cancelled) { show('busy', `Checking ${message.index + 1}/${frames.length}`); sweep((message.index + 1) / frames.length, 300); }
+      else if (!current.cancelled) { show('busy', 'Checking'); progress(0.4 + 0.6 * (message.index + 1) / frames.length); sweep((message.index + 1) / frames.length, 300); }
     });
     current.port.onDisconnect.addListener(() => reject(new Error('The detector stopped. Try again.')));
     current.port.postMessage({ frames: frames.map((frame) => frame.data) });
   });
 }
-// The site's own label beats a guess from pixels, so it goes first.
+// The site's own label is shown as a note. It never makes the answer "AI", but green would be
+// misleading beside it, so green becomes yellow.
 function withLabel(result, tag) {
   const verdict = VERDICT[result.verdict], site = { 'www.youtube.com': 'YouTube', 'www.instagram.com': 'Instagram', 'www.tiktok.com': 'TikTok' }[location.hostname] ?? 'This site';
-  if (tag?.kind === 'ai') return { tag, label: 'Labelled as AI', line: 1, reason: `${site} shows "${tag.text}" on this video. That can mean made or edited with AI. Uncanny's own check said: ${verdict.label.toLowerCase().replace(/\bai\b/g, 'AI')}.` };
+  if (tag?.kind === 'ai') {
+    const note = `${site} shows "${tag.text}" on this video, which can mean made or edited with AI.`;
+    return result.verdict === 'ai' ? { tag, ...verdict, reason: `${result.reason} ${note}` }
+      : { tag, ...VERDICT.unsure, reason: `${note} Uncanny's own check didn't find strong signs.` };
+  }
   if (tag?.kind === 'camera') return { tag, ...verdict, reason: `${site} says this was captured with a camera. ${result.reason}` };
   return { ...verdict, reason: result.reason };
 }
@@ -155,17 +166,19 @@ async function check(canScreenshot = false) {
   card.hidden = true;
   beam.hidden = false;
   sweep(0);
+  progress(0);
   warm();
   try {
     const frames = [];
     for (let i = 0; i < 6; i++) {
       if (i) await wait(1100);
       if (current.cancelled) return;
-      show('busy', `Looking ${i + 1}/6`);
+      show('busy', 'Looking');
+      progress(0.4 * (i + 1) / 6);
       frames.push(await grab(current, canScreenshot));
       sweep((i + 1) / 6, 800);
     }
-    show('busy', 'Checking…');
+    show('busy', 'Checking');
     sweep(0);
     current.port = await connect();
     if (current.cancelled) return;
@@ -174,7 +187,7 @@ async function check(canScreenshot = false) {
     last = { frames, result, ...withLabel(result, video && siteLabel(video)) };
     fillCard();
     sweep(last.line, 450);
-    show('done', last.label);
+    show('done', last.label, last.ring);
     live.textContent = `${last.label}. ${last.reason}`;
   } catch (error) {
     if (current.cancelled) return;
@@ -194,8 +207,8 @@ async function check(canScreenshot = false) {
 function fillCard() {
   const { frames, result, label, error, line, reason } = last;
   const again = make('button', { className: 'again', type: 'button', textContent: error ? 'Try again' : 'Check again', onclick: () => check() });
-  const hide = make('button', { type: 'button', textContent: 'Hide button', title: 'Hidden until you reload the page', onclick: () => { hidden = true; settle(); } });
-  const foot = make('div', { className: 'foot' }, make('span', { textContent: 'Evidence, not proof.' }), hide);
+  const hide = make('button', { type: 'button', textContent: 'Hide for now', title: 'Hidden until you reload the page', onclick: () => { hidden = true; settle(); } });
+  const foot = make('div', { className: 'foot' }, make('button', { type: 'button', textContent: 'Choose sites', onclick: () => ask({ type: 'uncanny-sites' }) }), hide);
   const body = make('div', { className: 'body' }, make('h2', { textContent: label }), make('p', { textContent: error ?? reason }));
   if (error) { again.style.marginTop = '14px'; body.append(again, foot); card.replaceChildren(body); return; }
   const paper = make('div', { className: 'sheet' });
@@ -259,8 +272,14 @@ for (const type of ['click', 'dblclick', 'pointerdown', 'pointerup', 'mousedown'
 shadow.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !card.hidden) { open(false); pill.focus(); } });
 document.addEventListener('pointermove', (event) => { if (!job && video) face.lookAt(event.clientX, event.clientY); }, { passive: true });
 
+// Called when the site is switched on or off in the settings.
+export function turn(on) {
+  off = !on;
+  settle();
+}
+
 export function fromToolbar() {
-  hidden = false;
+  hidden = off = false;
   manual = true;
   settle();
   if (!video) { alert('Uncanny: there is no video playing on this page. Open one, press play, then try again.'); return; }

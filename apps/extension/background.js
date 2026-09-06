@@ -28,16 +28,28 @@ chrome.runtime.onMessage.addListener((message, sender, reply) => {
     'uncanny-prepare': () => openEngine(),
     'uncanny-screenshot': () => cropScreenshot(message.frame, sender.tab.windowId),
     'uncanny-idle': () => chrome.offscreen.closeDocument(),
+    'uncanny-sites': () => chrome.runtime.openOptionsPage(),
   }[message?.type];
   if (!work) return false;
   work().then((value) => reply({ value }), (error) => reply({ error: error.message }));
   return true;
 });
 
+// Sites people add themselves. Chrome asks them for access first, on the settings page.
+async function syncSites() {
+  const { added = [] } = await chrome.storage.sync.get('added');
+  const allowed = [];
+  for (const host of added) if (await chrome.permissions.contains({ origins: [`https://*.${host}/*`] })) allowed.push(`https://*.${host}/*`);
+  await chrome.scripting.unregisterContentScripts({ ids: ['added'] }).catch(() => {});
+  if (allowed.length) await chrome.scripting.registerContentScripts([{ id: 'added', matches: allowed, js: ['capture.js', 'content.js'], runAt: 'document_idle' }]);
+}
+chrome.runtime.onInstalled.addListener(syncSites);
+chrome.storage.onChanged.addListener((changes) => { if (changes.added) syncSites(); });
+
 // The toolbar icon checks the video on any page, not just the three sites above.
 chrome.action.onClicked.addListener(async (tab) => {
   try {
     await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['capture.js', 'content.js'] });
-    await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => globalThis.__uncannyLoaded.then((bubble) => bubble.fromToolbar()) });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => globalThis.__uncannyShow().then((bubble) => bubble.fromToolbar()) });
   } catch (error) { console.warn('Uncanny can\'t run on this page.', error.message); }
 });

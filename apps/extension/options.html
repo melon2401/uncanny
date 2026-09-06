@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Uncanny: sites</title>
+<link rel="stylesheet" href="options.css">
+<main>
+  <header><span id="face"></span><h1>uncanny</h1></header>
+  <h2>Where should the button appear?</h2>
+  <ul id="sites"></ul>
+  <form id="add">
+    <label for="site">Add another site</label>
+    <div><input id="site" placeholder="reddit.com" autocomplete="off" spellcheck="false"><button>Add</button></div>
+    <p id="note" role="status"></p>
+  </form>
+  <p class="soft">On any other page, click the Uncanny icon in Chrome's toolbar to check the video once.</p>
+  <h2>What the ring means</h2>
+  <dl>
+    <div><dt class="green"></dt><dd>Few or no AI signs. It can still miss AI, so this isn't proof.</dd></div>
+    <div><dt class="yellow"></dt><dd>Can't tell. The signs are mixed, or the video is too small.</dd></div>
+    <div><dt class="red"></dt><dd>Looks AI-made.</dd></div>
+  </dl>
+</main>
+<script type="module" src="options.mjs"></script>
+</html>
