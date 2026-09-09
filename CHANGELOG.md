@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0 (2026-12-25)
+
+- The ring around the button is now the answer: red for AI, green for few or no AI signs, yellow for can't tell. Only red shows words. Hover for the rest.
+- The button and its details follow the page's light or dark theme.
+- New settings page to switch the button off on YouTube, Instagram or TikTok, or add other sites.
+- A site's own AI label is now a note. It can turn green into yellow but never makes the answer AI.
+- Tested adding motion signals to the detector. The gain wasn't clear, so the model is unchanged.
+
 ## 1.2.1 (2026-12-25)
 
 - Videos under 600 pixels on the short side are no longer cleared. They get "can't tell" and advice to raise the quality.
