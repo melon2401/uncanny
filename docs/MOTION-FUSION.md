@@ -33,6 +33,7 @@ The change in AUC could be nothing in either case: −0.016 to +0.006 on origina
 - Motion barely loses strength under heavy compression (0.694 to 0.678), while WaveRep drops a lot (0.984 to 0.739). It's the right kind of signal for bad copies, just too weak in this form.
 - A second model and a motion tracker would make every check slower and the download bigger. Six more clips in 101 on one kind of copy, with an interval that includes zero, doesn't pay for that.
 - A control that looked only at average picture content, with no motion, scored 0.889 on the development clips. So development scores partly reward recognising the source, and the benchmark numbers are the ones to trust.
+- Added 26 December: these development copies were all converted to 30 fps, which leaves uneven repeats in 24 fps clips, mostly AI ones. Part of the development score may be that and not motion. The benchmark kept its own frame rates. See [the follow-up](PATCH-MOTION.md).
 - This benchmark has now informed a decision about motion. A later version needs new clips for its final test.
 
 Scores for every clip are in [the data file](reports/motion-fusion.json).
