@@ -55,33 +55,34 @@ if (!calm) {
 const backdrop = document.querySelector('.backdrop');
 addEventListener('pointermove', (event) => backdrop.style.setProperty('--x', `${event.clientX}px`), { passive: true });
 
-/* Test numbers come from the published report, so the page can't drift from it. */
-const report = await (await fetch('docs/reports/public-test-2026-12-25.json')).json();
-const clips = report.clips;
-const count = (label, verdict) => clips.filter((c) => c.label === label && (!verdict || c.verdict === verdict)).length;
+/* Test numbers come from the published report and the extension's own rule, so the page can't drift from either. */
+const [{ decide }, shorts, older] = await Promise.all([import('../apps/extension/rule.mjs'), ...['shorts-test', 'public-test-2026-12-25'].map(async (name) => (await fetch(`docs/reports/${name}.json`)).json())]);
+const RING = { ai: 'red', unsure: 'yellow', few: 'green', real: 'green' };
+const clips = shorts.clips.filter((c) => c.part === 'final').map((c) => ({ ...c, ring: RING[decide([c.score], [], Math.min(...c.size)).verdict] }));
+const count = (label, ring) => clips.filter((c) => c.label === label && (!ring || c.ring === ring)).length;
 const [ai, real] = [count('ai'), count('real')];
-const flagged = count('ai', 'ai') + count('real', 'ai');
 const fill = (name, build) => { const node = document.querySelector(`[data-r="${name}"]`); if (typeof build === 'string') node.textContent = build; else node.append(...build); };
 const make = (tagName, props = {}, ...children) => { const node = Object.assign(document.createElement(tagName), props); node.append(...children); return node; };
 
-fill('headline', `right ${count('ai', 'ai')} of ${flagged} times it said "AI"`);
-fill('intro', `${clips.length} clips it hadn't seen: ${ai} from eight AI video projects and ${real} filmed with cameras. All were compressed the way a social app would.`);
-const NAMES = [['ai', 'Looks AI-made'], ['unsure', "Can't tell"], ['few', 'Few AI signs'], ['real', 'No strong AI signs']];
-fill('table', NAMES.map(([verdict, name]) => make('tr', {}, make('th', { scope: 'row', textContent: name }), ...['ai', 'real'].map((label) => make('td', { className: ['ai', 'real'].includes(verdict) && verdict !== label ? 'bad' : '' }, String(count(label, verdict)), make('small', { textContent: ` of ${count(label)}` }))))));
-const GENERATORS = { 'ovi': 'Ovi', 'contentv': 'ContentV', 'omni-avatar': 'OmniAvatar', 'klingavatar': 'KlingAvatar', 'HunyuanVideo-Avatar': 'Hunyuan Avatar', 'hunyuancustom': 'HunyuanCustom', 'hunyuan-gamecraft': 'GameCraft', 'ali-vilab': 'VACE' };
-const rows = Object.entries(GENERATORS).map(([source, name]) => ({ name, set: clips.filter((c) => c.source === source), right: 'ai' })).sort((a, b) => b.set.filter((c) => c.verdict === 'ai').length / b.set.length - a.set.filter((c) => c.verdict === 'ai').length / a.set.length);
-rows.push({ name: 'Real footage', set: clips.filter((c) => c.label === 'real'), right: 'real' });
+fill('headline', `${count('real', 'red')} of ${real} real Shorts wrongly flagged as AI`);
+fill('intro', `${clips.length} clips it had never been scored on: ${real} real YouTube Shorts and ${ai} from newer AI generators. All were compressed the way a social app would.`);
+const NAMES = [['red', 'Red: looks AI-made'], ['yellow', "Yellow: can't tell"], ['green', 'Green: few or no AI signs']];
+fill('table', NAMES.map(([ring, name]) => make('tr', {}, make('th', { scope: 'row', textContent: name }), ...['ai', 'real'].map((label) => make('td', { className: ring === (label === 'ai' ? 'green' : 'red') && count(label, ring) ? 'bad' : '' }, String(count(label, ring)), make('small', { textContent: ` of ${count(label)}` }))))));
+const GENERATORS = { 'Sora2': 'Sora 2', 'Veo3_1': 'Veo 3.1', 'Veo3_1_fast': 'Veo 3.1 Fast', 'Kelin2_6': 'Kling 2.6', 'Wan2_6': 'Wan 2.6', 'HunyuanVideo-1.5': 'Hunyuan 1.5', 'LTX-2': 'LTX-2', 'LongCat-Video': 'LongCat' };
+const caught = ({ set }) => set.filter((c) => c.ring === 'red').length / set.length;
+const rows = Object.entries(GENERATORS).map(([source, name]) => ({ name, set: clips.filter((c) => c.source === source), right: 'red' })).sort((a, b) => caught(b) - caught(a));
+rows.push({ name: 'Real Shorts', set: clips.filter((c) => c.label === 'real'), right: 'green' });
 fill('bars', rows.map(({ name, set, right }) => {
-  const share = (...verdicts) => set.filter((c) => verdicts.includes(c.verdict)).length, middle = share('unsure', 'few');
+  const share = (ring) => set.filter((c) => c.ring === ring).length, middle = share('yellow');
   const part = (className, n) => { const node = make('span', { className }); node.style.width = `${(n / set.length) * 100}%`; return node; };
-  return make('li', { className: right === 'real' ? 'r' : '', title: `${share(right)} right, ${middle} unclear, ${set.length - share(right) - middle} wrong` }, make('span', { textContent: name }), make('span', { className: 'track' }, part('hit', share(right)), part('shrug', middle)), make('span', { className: 'n', textContent: `${share(right)}/${set.length}` }));
+  return make('li', { className: right === 'green' ? 'r' : '', title: `${share(right)} right, ${middle} can't tell, ${set.length - share(right) - middle} wrong` }, make('span', { textContent: name }), make('span', { className: 'track' }, part('hit', share(right)), part('shrug', middle)), make('span', { className: 'n', textContent: `${share(right)}/${set.length}` }));
 }));
 fill('limits', [
-  `${count('ai', 'real')} of ${ai} AI clips came back as "no strong AI signs", so that answer never means a video is real.`,
-  `It misses most AI. It caught ${count('ai', 'ai')} of ${ai}.`,
-  'It can be wrong about real videos. An earlier version wrongly flagged 4 of 30 real Shorts and Reels. This one flagged 1 of the same 30.',
-  'Heavy compression hides the traces. On clips from 12 current generators it caught 76 of 101 original files, but only 4 of 101 copies compressed like a messaging app.',
-  'These clips came from research projects, compressed to imitate social media. They are not a sample of what is in your feed.',
+  `${count('ai', 'green')} of ${ai} AI clips came back green, so green never means a video is real.`,
+  `It misses most AI. It caught ${count('ai', 'red')} of ${ai}.`,
+  'It can be wrong about real videos. In an older test it flagged 3 of 81, and it flagged 2 of 30 real Shorts and Reels I saved by hand.',
+  'Heavy compression hides the traces. On clips from 12 current generators it catches 88 of 101 original files, but only 5 of 101 copies compressed like a messaging app.',
+  'The AI clips came straight from the generators. People often edit, caption and repost AI video, and this test has none of that.',
 ].map((text) => make('li', { textContent: text })));
 
 /* The quiz. */
@@ -114,7 +115,7 @@ $('guess').addEventListener('click', (event) => {
   const guess = event.target.dataset.guess;
   if (!guess) return;
   const [id, truth, , source] = ROUNDS[round];
-  const { verdict, score: signal } = report.quiz.find((c) => c.id === id);
+  const { signals, corners, score: signal } = older.quiz.find((c) => c.id === id), { verdict } = decide(signals, corners);
   score.you += guess === truth;
   score.it += verdict === truth;
   const unclear = verdict === 'unsure' || verdict === 'few';
