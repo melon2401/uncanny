@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.1 (2026-12-26)
+
+- Catches more AI. The red cutoff was stricter than it needed to be, so it went from 2 to 1. On 210 clips it had never been scored on, AI marked red went from 26 to 34 of 90, and real YouTube Shorts wrongly marked red stayed at 0 of 120.
+- Tested on real YouTube Shorts for the first time: 113 of 120 get green.
+- Wrote and tested a detector for how single patches of a video move. The gain wasn't clear, so it isn't included.
+
 ## 1.3.0 (2026-12-25)
 
 - The ring around the button is now the answer: red for AI, green for few or no AI signs, yellow for can't tell. Only red shows words. Hover for the rest.

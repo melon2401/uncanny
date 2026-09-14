@@ -1,0 +1,59 @@
+# Real Shorts against newer generators
+
+The first test on the feed Uncanny is made for. It also set a new red cutoff.
+
+## Result
+
+210 clips that Uncanny had never been scored on.
+
+| Uncanny said | AI clips | Real Shorts |
+| --- | ---: | ---: |
+| Red: looks AI-made | **34** of 90 | **0** of 120 |
+| Yellow: can't tell | 21 of 90 | 7 of 120 |
+| Green: few or no AI signs | 35 of 90 | 113 of 120 |
+
+- **Real videos marked red:** 0 of 120 (95% interval 0–3%).
+- **AI caught:** 34 of 90, or 38% (95% interval 28–48%). The old cutoff caught 26.
+- **AI marked green:** 35 of 90. Green doesn't mean real.
+
+| Generator | Red | Yellow | Green |
+| --- | ---: | ---: | ---: |
+| Wan 2.6 | 9 | 4 | 2 |
+| LongCat | 4 | 3 | 0 |
+| Hunyuan 1.5 | 4 | 3 | 0 |
+| Veo 3.1 Fast | 4 | 2 | 3 |
+| Veo 3.1 | 6 | 5 | 4 |
+| Kling 2.6 | 4 | 3 | 8 |
+| Sora 2 | 3 | 1 | 11 |
+| LTX-2 | 0 | 0 | 7 |
+
+## Clips
+
+- **Real:** SDR videos from Google's [YouTube SFV+HDR dataset](https://arxiv.org/abs/2406.05305), which holds Shorts under CC BY 4.0. Gaming and animation are left out. The rest are spread evenly over eight topics.
+- **AI:** from [Gen_videos](https://huggingface.co/datasets/aslhlf/Gen_videos), a public set of clips from newer generators.
+- **Copies:** every clip was re-encoded the same way, at up to 720p with H.264 (CRF 26), then read as six frames and up to five squares, like the extension does. This ran as a script and not in Chrome.
+
+## How the cutoff was chosen
+
+1. I scored 80 real Shorts and 60 AI clips with the old red cutoff of 2. None of the 80 real ones went above 0.6, so the cutoff looked stricter than it needed to be.
+2. I compared lower cutoffs on those and on every earlier set.
+
+   | Set | AI caught at 2 | AI caught at 1 | Real flagged at 2 | Real flagged at 1 |
+   | --- | ---: | ---: | ---: | ---: |
+   | 80 Shorts, 60 AI clips | 20 | 27 | 0 | 0 |
+   | Current generators, originals (101 AI, 100 real) | 76 | 88 | 0 | 2 |
+   | Current generators, messenger copies (101 AI, 100 real) | 4 | 5 | 0 | 0 |
+   | Research demos (94 AI, 81 real) | 27 | 33 | 2 | 3 |
+
+   On 30 real Shorts and Reels saved by hand, wrong reds go from 1 to 2.
+3. I fixed the cutoff at 1, along with the 210 test clips and the rule for accepting it: more AI caught, and at most 3 more real clips flagged.
+4. I scored the 210 clips once.
+
+## Limits
+
+- The AI clips came straight from the generators. In a real feed they'd be edited, captioned and reposted, and Uncanny would likely catch fewer.
+- The real Shorts are from 2024 or earlier. Newer ones may use more filters and AI edits.
+- The real and AI clips come from different collections, so some of the difference may be the collection and not AI.
+- LTX-2 and Sora 2 mostly get through.
+
+Every clip and score is in [the data file](reports/shorts-test.json).
