@@ -3,9 +3,9 @@ export default `
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 .root { --night: #101114; --lift: #191d28; --line: #30343e; --text: #f4f1eb; --soft: #a9adb9; --paper: #f8f7f2; --orange: #e27640; --denim: #2454d6; --sky: #7c9bff;
-  --rim: #ffffff4d; --disc: #46557c; --go: #35c46f; --wait: #ffc531; --stop: #d93a33;
+  --rim: #ffffff4d; --disc: #46557c;
   position: absolute; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; color: var(--text); font: 400 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-.root.light { --night: #ffffff; --lift: #f1efe9; --line: #dcdad3; --text: #1b1c20; --soft: #5b5f6b; --rim: #0000001f; --disc: #f8f7f2; --go: #16914a; --wait: #e0a100; --stop: #d93a33; }
+.root.light { --night: #ffffff; --lift: #f1efe9; --line: #dcdad3; --text: #1b1c20; --soft: #5b5f6b; --rim: #0000001f; --disc: #f8f7f2; }
 .root.left { align-items: flex-end; transform: translateX(calc(-100% + 48px)); }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
@@ -13,7 +13,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pill { display: flex; align-items: center; position: relative; height: 48px; padding: 4px; background: var(--ring, var(--night)); border-radius: 24px; box-shadow: 0 1px 3px #0006, 0 0 0 1px var(--rim); touch-action: none; user-select: none; }
 .left .pill { flex-direction: row-reverse; }
 .face { position: relative; flex: none; width: 40px; height: 40px; overflow: hidden; border-radius: 50%; background: var(--disc); }
-.green { --ring: var(--go); } .yellow { --ring: var(--wait); } .red { --ring: var(--stop); }
+.blue { --ring: var(--denim); } .orange { --ring: var(--orange); } .orange .words { color: #24120a; }
+.split { --ring: linear-gradient(90deg, var(--denim) 50%, var(--orange) 0); }
 .busy { --ring: conic-gradient(var(--sky) var(--done, 0%), var(--night) 0); }
 .face .doll { display: block; width: 100%; height: 100%; }
 .pupil { transition: transform .1s ease-out; }
@@ -24,7 +25,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .words svg { width: 10px; height: 10px; transition: transform .15s; } .open .words svg { transform: rotate(180deg); }
 .hint { position: absolute; left: 56px; top: 9px; padding: 5px 10px; font-size: 13px; white-space: nowrap; background: var(--night); box-shadow: 0 0 0 1px var(--rim); border-radius: 6px; opacity: 0; pointer-events: none; transition: opacity .12s; }
 .left .hint { left: auto; right: 56px; }
-.root:not(.red, .open, .busy) .pill:is(:hover, :focus-visible) + .hint { opacity: 1; }
+.root:not(.blue, .orange, .open, .busy) .pill:is(:hover, :focus-visible) + .hint { opacity: 1; }
 
 .card { width: 306px; max-height: calc(100vh - 24px); overflow: auto; background: var(--night); border-radius: 10px; box-shadow: 0 8px 28px #0008, 0 0 0 1px var(--rim); }
 .sheet { position: relative; height: 176px; background: var(--paper); display: grid; place-items: center; }

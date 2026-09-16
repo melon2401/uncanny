@@ -5,10 +5,10 @@ import { siteLabel } from './label.mjs';
 import { pageTheme } from './theme.mjs';
 
 const VERDICT = {
-  ai: { label: 'Looks AI-made', line: 1, ring: 'red' },
-  real: { label: 'No strong AI signs', line: 0, ring: 'green' },
-  few: { label: 'Few AI signs', line: 0, ring: 'green' },
-  unsure: { label: "Can't tell", line: 0.5, ring: 'yellow' },
+  // Same colours as the drawing: blue is her machine side, orange is her human side.
+  ai: { label: 'Looks AI-made', line: 1, ring: 'blue' },
+  real: { label: 'Looks real', line: 0, ring: 'orange' },
+  unsure: { label: "Can't tell", line: 0.5, ring: 'split' },
 };
 const SHORT = 48, GAP = 12;
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -75,11 +75,11 @@ function settle() {
 }
 
 /* What it says */
-// Only an AI answer gets words. Everything else is the colour of the ring, with the words on hover.
+// AI and real get words. "Can't tell" is only the split ring, with the words on hover.
 function show(state, message, ring = '') {
   const keep = ['left', 'light'].filter((name) => root.classList.contains(name));
   root.className = ['root', state, ring, ...keep, card.hidden ? '' : 'open'].filter(Boolean).join(' ');
-  words.hidden = ring !== 'red';
+  words.hidden = !['blue', 'orange'].includes(ring);
   text.textContent = message ?? '';
   hint.textContent = message ?? 'Is this AI?';
   pill.ariaLabel = state === 'done' ? `${message}. ${card.hidden ? 'Show' : 'Hide'} details` : state === 'busy' ? 'Stop checking' : 'Check this video with Uncanny';
@@ -146,8 +146,8 @@ function judge(current, frames) {
     current.port.postMessage({ frames: frames.map((frame) => frame.data) });
   });
 }
-// The site's own label is shown as a note. It never makes the answer "AI", but green would be
-// misleading beside it, so green becomes yellow.
+// The site's own label is shown as a note. It never makes the answer "AI", but "Looks real"
+// would be misleading beside it, so that becomes "Can't tell".
 function withLabel(result, tag) {
   const verdict = VERDICT[result.verdict], site = { 'www.youtube.com': 'YouTube', 'www.instagram.com': 'Instagram', 'www.tiktok.com': 'TikTok' }[location.hostname] ?? 'This site';
   if (tag?.kind === 'ai') {
