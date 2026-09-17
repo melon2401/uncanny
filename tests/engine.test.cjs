@@ -16,10 +16,9 @@ test('the shipped rule reproduces the published Shorts test', async () => {
     const { verdict } = decide([clip.score], [], Math.min(...clip.size));
     tally[`${clip.label}/${verdict}`] = (tally[`${clip.label}/${verdict}`] || 0) + 1;
   }
-  assert.deepEqual(tally, { 'ai/ai': 34, 'ai/unsure': 21, 'ai/few': 18, 'ai/real': 17, 'real/unsure': 7, 'real/few': 19, 'real/real': 94 });
+  assert.deepEqual(tally, { 'ai/ai': 34, 'ai/unsure': 21, 'ai/real': 35, 'real/unsure': 7, 'real/real': 113 });
   assert.match(decide([9]).reason, /34 of 90 AI clips .* 0 of 120 real Shorts/);
-  assert.match(decide([-9]).reason, /17 of 90 /);
-  assert.match(decide([-2]).reason, /18 of 90 /);
+  assert.match(decide([-9]).reason, /113 of 120 real Shorts .* 35 of 90 AI clips/);
 });
 test('the older test, scored again, matches what the docs say', async () => {
   const { decide } = await load();
@@ -36,7 +35,7 @@ test('scores on a cutoff get the weaker answer', async () => {
   const { decide } = await load();
   assert.equal(decide([1]).verdict, 'unsure');
   assert.equal(decide([-1.5]).verdict, 'unsure');
-  assert.equal(decide([-4]).verdict, 'few');
+  assert.equal(decide([-1.6]).verdict, 'real');
 });
 test('small videos are never cleared', async () => {
   const { decide } = await load();
