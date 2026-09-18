@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 (2026-12-26)
+
+- Real videos now get a clear answer: "Looks real". It replaces "Few AI signs" and "No strong AI signs". Real Shorts got one of those two 113 times out of 120. Neither sounded like a yes. AI clips got them too, 35 of 90 times, and the details say so.
+- The scan colours are back. Blue is AI, orange is real, half and half is can't tell. They replace the red, green and yellow rings.
+
 ## 1.3.1 (2026-12-26)
 
 - Catches more AI. The red cutoff was stricter than it needed to be, so it went from 2 to 1. On 210 clips it had never been scored on, AI marked red went from 26 to 34 of 90, and real YouTube Shorts wrongly marked red stayed at 0 of 120.

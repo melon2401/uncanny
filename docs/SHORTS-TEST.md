@@ -1,6 +1,6 @@
 # Real Shorts against newer generators
 
-The first test on the feed Uncanny is made for. It also set a new red cutoff.
+The first test on the feed Uncanny is made for. It also set a new AI cutoff.
 
 ## Result
 
@@ -8,15 +8,17 @@ The first test on the feed Uncanny is made for. It also set a new red cutoff.
 
 | Uncanny said | AI clips | Real Shorts |
 | --- | ---: | ---: |
-| Red: looks AI-made | **34** of 90 | **0** of 120 |
-| Yellow: can't tell | 21 of 90 | 7 of 120 |
-| Green: few or no AI signs | 35 of 90 | 113 of 120 |
+| Looks AI-made | **34** of 90 | **0** of 120 |
+| Looks real | 35 of 90 | **113** of 120 |
+| Can't tell | 21 of 90 | 7 of 120 |
 
-- **Real videos marked red:** 0 of 120 (95% interval 0–3%).
+- **Real videos called AI:** 0 of 120 (95% interval 0–3%).
 - **AI caught:** 34 of 90, or 38% (95% interval 28–48%). The old cutoff caught 26.
-- **AI marked green:** 35 of 90. Green doesn't mean real.
+- **AI called real:** 35 of 90. "Looks real" isn't proof.
 
-| Generator | Red | Yellow | Green |
+When this was scored, "Looks real" was two answers: "No strong AI signs" below −4 (94 real, 17 AI) and "Few AI signs" from −4 to −1.5 (19 real, 18 AI). 1.4.0 merged them without moving any cutoff. The second group is a coin flip on these clips, so merging gives a clearer answer, not a more certain one.
+
+| Generator | Looks AI-made | Can't tell | Looks real |
 | --- | ---: | ---: | ---: |
 | Wan 2.6 | 9 | 4 | 2 |
 | LongCat | 4 | 3 | 0 |
@@ -35,7 +37,7 @@ The first test on the feed Uncanny is made for. It also set a new red cutoff.
 
 ## How the cutoff was chosen
 
-1. I scored 80 real Shorts and 60 AI clips with the old red cutoff of 2. None of the 80 real ones went above 0.6, so the cutoff looked stricter than it needed to be.
+1. I scored 80 real Shorts and 60 AI clips with the old AI cutoff of 2. None of the 80 real ones went above 0.6, so the cutoff looked stricter than it needed to be.
 2. I compared lower cutoffs on those and on every earlier set.
 
    | Set | AI caught at 2 | AI caught at 1 | Real flagged at 2 | Real flagged at 1 |
@@ -45,7 +47,7 @@ The first test on the feed Uncanny is made for. It also set a new red cutoff.
    | Current generators, messenger copies (101 AI, 100 real) | 4 | 5 | 0 | 0 |
    | Research demos (94 AI, 81 real) | 27 | 33 | 2 | 3 |
 
-   On 30 real Shorts and Reels saved by hand, wrong reds go from 1 to 2.
+   On 30 real Shorts and Reels saved by hand, real ones called AI go from 1 to 2.
 3. I fixed the cutoff at 1, along with the 210 test clips and the rule for accepting it: more AI caught, and at most 3 more real clips flagged.
 4. I scored the 210 clips once.
 
