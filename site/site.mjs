@@ -16,12 +16,13 @@ function place(x, clientY) {
   doll.scanTo((px + area.left - box.left) / box.width);
   $('beam').style.transform = `translateX(${px}px)`;
   slider.value = Math.round(x * 100);
-  if (clientY === undefined) { tag.style.top = '46px'; tag.textContent = `${Math.round(x * 100)}% scanned`; } else {
+  if (clientY === undefined) { tag.hidden = false; tag.style.top = '46px'; tag.textContent = `${Math.round(x * 100)}% scanned`; } else {
     const row = ((clientY - box.top) / box.height) * 1586 - 40;
     const part = PARTS.find(([end]) => row < end) ?? PARTS.at(-1);
     const outside = px + area.left < box.left || px + area.left > box.right;
     tag.style.top = `${Math.min(area.height - 40, Math.max(14, clientY - area.top - 12))}px`;
-    tag.textContent = outside ? 'paper' : `${part[2]} | ${part[1]}`;
+    tag.textContent = `${part[2]} | ${part[1]}`;
+    tag.hidden = outside;
   }
   tag.classList.toggle('flip', x > 0.66);
 }
@@ -33,8 +34,11 @@ function follow(event) {
 let touched = false;
 sheet.addEventListener('pointermove', follow);
 sheet.addEventListener('pointerdown', follow);
+// A fast mouse can leave between two updates. Finish the pass, so the line never stops halfway.
+sheet.addEventListener('pointerleave', follow);
 slider.addEventListener('input', () => { touched = true; place(slider.value / 100); });
-addEventListener('pointermove', (event) => doll.lookAt(event.clientX, event.clientY), { passive: true });
+let looking = false;
+addEventListener('pointermove', (event) => { looking = true; doll.lookAt(event.clientX, event.clientY); }, { passive: true });
 addEventListener('resize', () => place(slider.value / 100));
 
 // One pass on arrival shows what the line does. It stops as soon as you take over.
@@ -45,15 +49,10 @@ if (!calm) {
     if (touched) return;
     const t = Math.min(1, Math.max(0, (now - began) / 2100));
     place(t < 0.7 ? 0.86 * Math.sin((t / 0.7) * (Math.PI / 2)) : 0.5 + 0.36 * Math.cos(((t - 0.7) / 0.3) * (Math.PI / 2)));
-    const beam = $('beam').getBoundingClientRect();
-    doll.lookAt(beam.left, beam.top + beam.height * 0.2);
+    if (!looking) { const beam = $('beam').getBoundingClientRect(); doll.lookAt(beam.left, beam.top + beam.height * 0.2); }
     if (t < 1) requestAnimationFrame(sweep);
   });
 }
-
-/* The frames behind the top of the page light up as the line passes. */
-const backdrop = document.querySelector('.backdrop');
-addEventListener('pointermove', (event) => backdrop.style.setProperty('--x', `${event.clientX}px`), { passive: true });
 
 /* Test numbers come from the published report and the extension's own rule, so the page can't drift from either. */
 const [{ decide }, shorts, older] = await Promise.all([import('../apps/extension/rule.mjs'), ...['shorts-test', 'public-test-2026-12-25'].map(async (name) => (await fetch(`docs/reports/${name}.json`)).json())]);

@@ -17,7 +17,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .split { --ring: linear-gradient(90deg, var(--denim) 50%, var(--orange) 0); }
 .busy { --ring: conic-gradient(var(--sky) var(--done, 0%), var(--night) 0); }
 .face .doll { display: block; width: 100%; height: 100%; }
-.pupil { transition: transform .1s ease-out; }
 .beam { position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--denim); }
 .words { display: flex; align-items: center; gap: 8px; padding: 0 14px 0 10px; height: 40px; white-space: nowrap; font-weight: 650; color: #fff; }
 

@@ -55,7 +55,7 @@ export function makeDoll(host, view = 'body') {
       const box = svg.getBoundingClientRect();
       if (!box.width) return;
       const dx = clientX - (box.left + box.width * 0.5), dy = clientY - (box.top + box.height * (view === 'face' ? 0.56 : 0.155));
-      const reach = Math.min(1, Math.hypot(dx, dy) / (box.width * 0.8)), angle = Math.atan2(dy, dx);
+      const reach = Math.min(1, Math.hypot(dx, dy) / (box.width * 0.4)), angle = Math.atan2(dy, dx);
       const x = Math.cos(angle) * reach * 12, y = Math.sin(angle) * reach * 6;
       for (const pupil of pupils) pupil.style.transform = `translate(${x}px, ${y}px)`;
     },

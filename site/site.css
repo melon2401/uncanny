@@ -42,22 +42,18 @@ h1 { font-size: clamp(38px, 4.6vw, 58px); line-height: 1.04; margin-bottom: 20px
 .sheet { position: relative; height: min(690px, 82vh); min-height: 520px; overflow: hidden; color: var(--ink); background: var(--paper); border-radius: 10px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
 #doll { position: absolute; inset: 26px 0; display: grid; place-items: center; }
 #doll .doll { height: 100%; }
-.pupil { transition: transform .1s ease-out; }
 .corner { position: absolute; width: 20px; height: 20px; border: solid var(--rust); z-index: 1; }
 .tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; } .tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
 .bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; } .br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
-.beam { position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--denim); }
-.beam::before { content: ""; position: absolute; right: 2px; width: 60px; height: 100%; background: linear-gradient(90deg, transparent, #2454d61f); }
+.beam { position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--denim); will-change: transform; }
 #tag { position: absolute; left: 10px; top: 0; padding: 2px 7px; font: 12px/1.5 var(--mono); white-space: nowrap; color: #fff; background: var(--denim); border-radius: 3px; }
 #tag.flip { left: auto; right: 10px; }
 .slider input { position: absolute; left: 50%; bottom: 16px; width: 1px; height: 1px; opacity: 0; }
 .sheet:has(:focus-visible) { outline: 3px solid var(--orange); outline-offset: 3px; }
 
-/* Forty-two AI-made frames, dimmed. The scan line brings a strip of them back. */
-.backdrop { --x: 24vw; position: absolute; z-index: -1; inset: 0 0 auto; height: 860px; overflow: hidden; background: url(img/wall.webp) center top / cover; mask-image: linear-gradient(#000 55%, transparent); }
+/* Forty-two AI-made frames, dimmed. They stay still, so the only thing that scans is the line over the doll. */
+.backdrop { position: absolute; z-index: -1; inset: 0 0 auto; height: 860px; background: url(img/wall.webp) center top / cover; mask-image: linear-gradient(#000 55%, transparent); }
 .backdrop::before { content: ""; position: absolute; inset: 0; background: #101114e0; }
-.lit { position: absolute; inset: 0; background: linear-gradient(#10111480, #10111480), linear-gradient(#2454d64d, #2454d64d), url(img/wall.webp) center top / cover; mask-image: linear-gradient(90deg, transparent calc(var(--x) - 190px), #000 var(--x), transparent calc(var(--x) + 1px)); }
-.lit::after { content: ""; position: absolute; inset: 0 auto 0 calc(var(--x) - 1px); width: 1px; background: var(--sky); }
 .aside { margin-top: 18px; font-size: 14px; color: var(--soft); }
 
 /* Everything below shares one frame: what it is on the left, the thing itself on the right. */
@@ -129,6 +125,6 @@ footer p { max-width: 76ch; } footer p + p { margin-top: 8px; }
   .out { grid-template-columns: minmax(0, 1fr); } .mini { height: 220px; } .mini .doll { height: 196px; }
   .bars li { grid-template-columns: 118px 1fr 46px; gap: 10px; font-size: 14px; }
   #strip { grid-template-columns: repeat(3, 1fr); }
-  .backdrop { height: 1180px; } .backdrop, .lit { background-size: auto 100%; }
+  .backdrop { height: 1180px; } .backdrop { background-size: auto 100%; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .pupil { transition: none; } .wipe.go { animation: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .wipe.go { animation: none; } }
