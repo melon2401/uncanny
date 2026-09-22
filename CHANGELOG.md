@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.1 (2026-12-26)
+
+- Her eyes follow the mouse with no delay, on the website and in the extension.
+- The website has one scan line instead of two. The background stays still, and the page no longer drops frames as the mouse moves.
+
 ## 1.4.0 (2026-12-26)
 
 - Real videos now get a clear answer: "Looks real". It replaces "Few AI signs" and "No strong AI signs". Real Shorts got one of those two 113 times out of 120. Neither sounded like a yes. AI clips got them too, 35 of 90 times, and the details say so.
