@@ -11,7 +11,7 @@ const PARTS = [[150, 'hair', 'hair'], [300, 'face', 'cheek panel'], [430, 'colla
 
 function place(x, clientY) {
   // x is the distance across the sheet, 0 to 1.
-  const area = sheet.getBoundingClientRect(), box = doll.svg.getBoundingClientRect();
+  const area = sheet.getBoundingClientRect(), box = doll.root.getBoundingClientRect();
   const px = x * area.width;
   doll.scanTo((px + area.left - box.left) / box.width);
   $('beam').style.transform = `translateX(${px}px)`;
@@ -123,7 +123,7 @@ $('guess').addEventListener('click', (event) => {
   $('wipe').classList.add('go');
   $('truth').className = `truth ${truth === 'ai' ? 'ai' : 'is-real'}`;
   $('truth').textContent = `${guess === truth ? 'Yes' : 'No'}, it's ${truth === 'ai' ? 'AI' : 'real'}.`;
-  $('said').textContent = `${SAID[verdict]} (${signal > 0 ? '+' : ''}${signal.toFixed(1)})${unclear ? '.' : verdict === truth ? ', which is right.' : ', which is wrong.'}`;
+  $('said').textContent = `${SAID[verdict]} (${signal > 0 ? '+' : ''}${signal.toFixed(1)})${unclear ? '.' : verdict === truth ? ', which is right.' : '. It missed this one.'}`;
   $('source').textContent = `${source}.`;
   $('tally').textContent = tally();
   $('next').textContent = round + 1 < ROUNDS.length ? 'Next clip' : 'Play again';

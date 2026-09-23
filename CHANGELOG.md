@@ -3,7 +3,7 @@
 ## 1.4.1 (2026-12-26)
 
 - Her eyes follow the mouse with no delay, on the website and in the extension.
-- The website has one scan line instead of two. The background stays still, and the page no longer drops frames as the mouse moves.
+- The website has one scan line instead of two. The background stays still, and the page no longer drops frames as the mouse moves, in Safari too.
 
 ## 1.4.0 (2026-12-26)
 

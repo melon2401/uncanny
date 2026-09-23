@@ -14,27 +14,46 @@ function draw(parent, name, attributes) {
 
 // view: 'body' shows all of her, 'face' crops to her head for the small button.
 export function makeDoll(host, view = 'body') {
-  const id = `doll${++count}`;
-  host.replaceChildren();
-  const svg = draw(host, 'svg', { class: 'doll', viewBox: view === 'face' ? '56 8 358 358' : '-40 -40 548 1586', 'aria-hidden': 'true' });
-  const defs = draw(svg, 'defs', {});
-  draw(draw(defs, 'clipPath', { id: `${id}-scan` }), 'rect', { x: -40, y: -40, width: 0, height: 1586 });
-  EYES.forEach((e, i) => draw(draw(defs, 'clipPath', { id: `${id}-eye${i}` }), 'ellipse', { cx: e.x, cy: e.y, rx: e.rx, ry: e.ry, transform: `rotate(${e.turn} ${e.x} ${e.y})` }));
-  if (view === 'body') draw(svg, 'image', { href: `${HERE}assets/paper.webp`, x: -40, y: -40, width: 548, height: 1586 });
-  draw(svg, 'image', { href: `${HERE}assets/human.webp`, width: 468, height: 1506 });
-  draw(svg, 'image', { href: `${HERE}assets/robot.webp`, width: 468, height: 1506, 'clip-path': `url(#${id}-scan)` });
-  EYES.forEach((e, i) => draw(draw(svg, 'g', { 'clip-path': `url(#${id}-eye${i})` }), 'image', { class: 'pupil', href: `${HERE}assets/pupil.webp`, x: e.x - 20.5, y: e.y - 20.5, width: 41, height: 41 }));
-  const scan = svg.querySelector('rect');
-  const pupils = [...svg.querySelectorAll('.pupil')];
+  const id = `doll${++count}`, [left, top, width, height] = view === 'face' ? [56, 8, 358, 358] : [-40, -40, 548, 1586];
+  // Three stacked layers: human, machine, eyes. The machine sits in a window that slides, so moving the line
+  // only shifts layers. Clipping the drawing instead made Safari repaint all of her on every mouse move.
+  const root = document.createElement('div'), slide = document.createElement('div'), inner = document.createElement('div');
+  root.className = 'doll';
+  root.ariaHidden = 'true';
+  Object.assign(root.style, { position: 'relative', aspectRatio: `${width} / ${height}` });
+  Object.assign(slide.style, { position: 'absolute', inset: 0, overflow: 'hidden', willChange: 'transform' });
+  Object.assign(inner.style, { position: 'absolute', inset: 0, willChange: 'transform' });
+  const layer = (parent) => {
+    const svg = draw(parent, 'svg', { viewBox: `${left} ${top} ${width} ${height}` });
+    Object.assign(svg.style, { position: 'absolute', inset: 0, width: '100%', height: '100%' });
+    return svg;
+  };
+  const human = layer(root);
+  slide.append(inner);
+  root.append(slide);
+  const machine = layer(inner), eyes = layer(root), defs = draw(eyes, 'defs', {});
+  if (view === 'body') draw(human, 'image', { href: `${HERE}assets/paper.webp`, x: -40, y: -40, width: 548, height: 1586 });
+  draw(human, 'image', { href: `${HERE}assets/human.webp`, width: 468, height: 1506 });
+  draw(machine, 'image', { href: `${HERE}assets/robot.webp`, width: 468, height: 1506 });
+  EYES.forEach((e, i) => {
+    draw(draw(defs, 'clipPath', { id: `${id}-eye${i}` }), 'ellipse', { cx: e.x, cy: e.y, rx: e.rx, ry: e.ry, transform: `rotate(${e.turn} ${e.x} ${e.y})` });
+    draw(draw(eyes, 'g', { 'clip-path': `url(#${id}-eye${i})` }), 'image', { class: 'pupil', href: `${HERE}assets/pupil.webp`, x: e.x - 20.5, y: e.y - 20.5, width: 41, height: 41 });
+  });
+  host.replaceChildren(root);
+  const pupils = [...eyes.querySelectorAll('.pupil')];
   let line = 0, frame;
 
   function setLine(value) {
     line = value;
-    scan.setAttribute('width', Math.max(0, value * 548));
+    // The line is measured across the whole drawing, so the face view needs its own share of it.
+    const hidden = 100 * (1 - Math.min(1, Math.max(0, (value * 548 - 40 - left) / width)));
+    slide.style.transform = `translateX(${-hidden}%)`;
+    inner.style.transform = `translateX(${hidden}%)`;
   }
 
+  setLine(0);
   return {
-    svg,
+    root,
     get line() { return line; },
     // value: 0 is her left edge, 1 is her right edge. Values outside that are fine.
     scanTo(value, ms = 0, onStep) {
@@ -52,7 +71,7 @@ export function makeDoll(host, view = 'body') {
     },
     // Look at a point on the page.
     lookAt(clientX, clientY) {
-      const box = svg.getBoundingClientRect();
+      const box = root.getBoundingClientRect();
       if (!box.width) return;
       const dx = clientX - (box.left + box.width * 0.5), dy = clientY - (box.top + box.height * (view === 'face' ? 0.56 : 0.155));
       const reach = Math.min(1, Math.hypot(dx, dy) / (box.width * 0.4)), angle = Math.atan2(dy, dx);
