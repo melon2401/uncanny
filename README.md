@@ -16,7 +16,7 @@ A Chrome extension that checks the video you're watching for signs that it was m
 | Looks real | 35 of 90 | **113 of 120** |
 | Can't tell | 21 of 90 | 7 of 120 |
 
-It rarely accuses a real video, but it misses most AI. "Looks real" isn't proof: AI clips got that answer 35 times out of 90.
+It rarely accuses a real video, but it misses most AI. On 10 AI Shorts I picked by hand on YouTube it did better, catching 8. "Looks real" isn't proof: AI clips got that answer 35 times out of 90.
 
 **Compression.** On [an open benchmark](docs/BENCHMARK-CURRENT-GENERATORS.md) of 12 generators it catches 88 of 101 original files, but only 5 of 101 copies compressed like a messaging app. It wrongly flags 2 of 100 and 0 of 100 real ones. This set helped choose the AI cutoff, so it's slightly optimistic.
 

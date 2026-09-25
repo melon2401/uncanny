@@ -51,6 +51,15 @@ When this was scored, "Looks real" was two answers: "No strong AI signs" below â
 3. I fixed the cutoff at 1, along with the 210 test clips and the rule for accepting it: more AI caught, and at most 3 more real clips flagged.
 4. I scored the 210 clips once.
 
+## First live check on AI Shorts
+
+On 26 December I ran 1.4 in Chrome on 10 YouTube Shorts I judged to be AI, 7 of them labelled as AI by YouTube. This used the videos as YouTube serves them, not copies made for a test.
+
+- **Caught:** 8 of 10 (95% interval 49-94%).
+- **Missed:** 2. One scored -6.4, as low as most real video. The other scored -1.8 and looks mixed: its first two frames read as AI and its last two as filmed.
+
+Letting a few AI-looking frames block "Looks real" would have fixed the second one. I didn't add it, because real Shorts often have frames like that too. Ten clips chosen by hand is a small and probably easy sample, so 34 of 90 stays the main number.
+
 ## Limits
 
 - The AI clips came straight from the generators. In a real feed they'd be edited, captioned and reposted, and Uncanny would likely catch fewer.
