@@ -55,7 +55,7 @@ if (!calm) {
 }
 
 /* Test numbers come from the published report and the extension's own rule, so the page can't drift from either. */
-const [{ decide }, shorts, older] = await Promise.all([import('../apps/extension/rule.mjs'), ...['shorts-test', 'public-test-2026-12-25'].map(async (name) => (await fetch(`docs/reports/${name}.json`)).json())]);
+const [{ decide }, shorts, older] = await Promise.all([import('../apps/extension/rule.mjs'), ...['shorts-test', 'public-test-full-frame'].map(async (name) => (await fetch(`docs/reports/${name}.json`)).json())]);
 const clips = shorts.clips.filter((c) => c.part === 'final').map((c) => ({ ...c, said: decide([c.score], [], Math.min(...c.size)).verdict }));
 const count = (label, said) => clips.filter((c) => c.label === label && (!said || c.said === said)).length;
 const [ai, real] = [count('ai'), count('real')];
