@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const source = fs.readFileSync(path.join(__dirname, '../apps/extension/engine.mjs'), 'utf8');
-const results = require('../docs/reports/public-test-2026-12-25.json');
+const results = require('../docs/reports/public-test-full-frame.json');
 const shorts = require('../docs/reports/shorts-test.json');
 
 const load = () => import('../apps/extension/rule.mjs');
