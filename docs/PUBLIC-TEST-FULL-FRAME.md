@@ -1,10 +1,12 @@
-# Public test, 25 December 2026
+# Public test of full-frame scoring
+
+Evaluated on 25 December 2026.
 
 ## Why there is a second test
 
 Version 1.1 looked only at the middle of each frame. On 30 real Shorts and Reels it called 4 of them AI and couldn't decide on 19. In several of them the middle scored high while the corners looked clearly filmed. Version 1.2 checks the corners too.
 
-The clips from the 24 December test had been used, so this test uses 175 new ones.
+The clips from the [center-frame test](PUBLIC-TEST-CENTER-FRAME.md) had been used, so this test uses 175 new ones.
 
 ## Result
 
@@ -238,4 +240,4 @@ Checking the whole frame costs some catches and avoids most of the false alarms 
 | nr308 | real | [z-x-yang/Segment-and-Track-Anything](https://github.com/z-x-yang/Segment-and-Track-Anything) | -6.9 | no strong signs |
 | nr310 | real | [z-x-yang/Segment-and-Track-Anything](https://github.com/z-x-yang/Segment-and-Track-Anything) | -7.1 | no strong signs |
 
-File paths and every signal are in [the data file](reports/public-test-2026-12-25.json).
+File paths and every signal are in [the data file](reports/public-test-full-frame.json).

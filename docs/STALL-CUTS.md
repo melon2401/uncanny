@@ -1,6 +1,6 @@
 # STALL low-score investigation: scene cuts
 
-Follow-up to `STALL-FOLLOWUP-2026-11-11.md`, using the same ten development
+Follow-up to `STALL-FOLLOWUP.md`, using the same ten development
 captures (pilot pair plus follow-up batch). No model was rerun; this is an
 image-level inspection of the exported frames.
 

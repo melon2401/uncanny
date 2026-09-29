@@ -1,4 +1,6 @@
-# Public test, 24 December 2026
+# Public test of center-frame scoring
+
+Evaluated on 24 December 2026.
 
 ## Result
 
@@ -145,4 +147,4 @@ The browser model was compared with the original on 14 frames (largest differenc
 | tr240 | real | [hkchengrex/Cutie](https://github.com/hkchengrex/Cutie) | -7.0 | no strong signs |
 | tr241 | real | [rese1f/MovieChat](https://github.com/rese1f/MovieChat) | -4.1 | no strong signs |
 
-File paths and all six signals per clip are in [the data file](reports/public-test-2026-12-24.json).
+File paths and all six signals per clip are in [the data file](reports/public-test-center-frame.json).

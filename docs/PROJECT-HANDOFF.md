@@ -1,6 +1,6 @@
 # Uncanny — conversation and project handoff
 
-Updated 2026-11-24. This is a curated transfer of decisions and context from the
+This is a curated transfer of decisions and context from the
 Codex conversation, not a verbatim transcript. Read current source, Git status and
 experiment reports before acting; older status paragraphs may be superseded.
 
@@ -8,7 +8,7 @@ experiment reports before acting; older status paragraphs may be superseded.
 
 - Combined-model follow-up is complete and **also rejected**. Development: 98/120
   AI flags, 0/20 real false flags. Saved exports: only 2/10 AI flags, 0/13 real
-  false flags. Read `docs/FUSION-RESULTS-2026-11-24.md`. Do not promote or retune
+  false flags. Read `docs/FUSION-RESULTS.md`. Do not promote or retune
   on these known failures and claim independent accuracy.
 - All 620 DINO feature entries and 620 WaveRep cache entries are available under
   `.models/training/deepaction-v1/`. The locked combined head and rejection record
@@ -20,7 +20,7 @@ experiment reports before acting; older status paragraphs may be superseded.
   feature extraction, validation-selected fusion fitting and a new test. It does
   not deploy. Full real-data execution is unverified until access exists; mocked
   orchestration tests pass. See `docs/FUSION-AND-SOCIAL-PROTOCOL.md`.
-- Pilot is complete and **not promoted**. Read `docs/TRAINING-RESULTS-2026-11-17.md`:
+- Pilot is complete and **not promoted**. Read `docs/TRAINING-RESULTS.md`:
   candidate flags 82/120 public AI clips vs WaveRep 116/120; real false flags 2/20
   vs 7/20. On user exports, AI flags 6/10 vs 7/10; both false-flag 1/13 real sources.
 - User said they will request SLOP access. This is pending, not confirmed approved.
@@ -130,17 +130,17 @@ do not conclude the Mac lacks GPU support from a sandbox-only check.
 
 ## Evidence and outstanding uncertainty
 
-Read docs/BENCHMARK-2026-11-11.md: multiple still-image models were compared;
+Read docs/BENCHMARK.md: multiple still-image models were compared;
 none earned promotion. Old image exports cannot replace dense motion samples.
 
-Read docs/STALL-PILOT-2026-11-11.md and STALL-FOLLOWUP-2026-11-11.md:
+Read docs/STALL-PILOT.md and STALL-FOLLOWUP.md:
 - Pilot real score 0.1141 vs AI 0.0166: correct ranking for one pair only.
 - Eight new distinct captures: four AI, four real; duplicate export excluded.
 - Three real clips ranked above all four AI clips, but one real-labeled animation
   scored 0.0353, below every AI clip. No reliable threshold selected.
 - Source URLs were distinct, but labels and provenance were not independently verified.
 
-Newer docs/STALL-CUTS-2026-11-11.md records hard cuts in several development
+Newer docs/STALL-CUTS.md records hard cuts in several development
 captures, including the low-scoring animated explainer. audit_motion.py now includes
 an experimental cut heuristic. Thresholds were chosen on these same examples;
 cut-free subset results are exploratory, not held-out confirmation.

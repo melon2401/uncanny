@@ -1,6 +1,6 @@
 # Next adaptation run — fixed before new candidate results
 
-2026-11-17. This continues the supervised-training path while SLOP approval is
+This continues the supervised-training path while SLOP approval is
 pending. It does not change the live app or claim that the failed first candidate
 is adequate. Both existing local services passed readiness checks today.
 

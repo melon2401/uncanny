@@ -20,7 +20,7 @@ It rarely accuses a real video, but it misses most AI. On 10 AI Shorts I picked 
 
 **Compression.** On [an open benchmark](docs/BENCHMARK-CURRENT-GENERATORS.md) of 12 generators it catches 88 of 101 original files, but only 5 of 101 copies compressed like a messaging app. It wrongly flags 2 of 100 and 0 of 100 real ones. This set helped choose the AI cutoff, so it's slightly optimistic.
 
-**Research demos.** An [older test](docs/PUBLIC-TEST-2026-12-25.md) of 175 clips, scored again with today's cutoff: 33 of 94 AI clips caught, 3 of 81 real ones flagged.
+**Research demos.** An [older test](docs/PUBLIC-TEST-FULL-FRAME.md) of 175 clips, scored again with today's cutoff: 33 of 94 AI clips caught, 3 of 81 real ones flagged.
 
 ## Install
 
@@ -48,7 +48,7 @@ six frames, 1.1 s apart → up to five 504×504 squares, no resizing → WaveRep
 
 ### What I tried that didn't make it
 
-- **My own classifier** on DINOv3 features. It looked good on its test set, then caught 2 of 10 AI clips from real feeds. The cutoff was wrong for compressed video. A retuned version worked, but added a 1.2 GB download for almost no gain ([notes](docs/FUSION-RESULTS-2026-11-24.md)).
+- **My own classifier** on DINOv3 features. It looked good on its test set, then caught 2 of 10 AI clips from real feeds. The cutoff was wrong for compressed video. A retuned version worked, but added a 1.2 GB download for almost no gain ([notes](docs/FUSION-RESULTS.md)).
 - **Adding motion.** Camera shake, smoothness and noise lose much less to heavy compression than WaveRep does, but they start out weaker. Combined with WaveRep they caught 24 of 101 messenger copies against 18, but lost two originals, and the gain could be chance ([notes](docs/MOTION-FUSION.md)). A second version, which follows single patches through a video model, ended the same way ([notes](docs/PATCH-MOTION.md)).
 - **Correcting for compression.** Compression pushes every signal down, so I tried measuring it and adjusting. It didn't hold up on data it hadn't seen.
 - **Naive int8 quantization.** Smaller, but it changed signals by up to 10 points.

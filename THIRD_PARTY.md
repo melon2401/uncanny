@@ -4,7 +4,7 @@
   “Seeing What Matters: Generalizable AI-generated Video Detection with Forensic-Oriented
   Augmentation.” Main G4 checkpoint and original preprocessing. Research/nonprofit
   license: detector/licenses/WaveRep.txt. Original source revision and weight checksums
-  are documented in docs/WAVEREP-2026-11-16.md. Weights are downloaded separately.
+  are documented in docs/WAVEREP.md. Weights are downloaded separately.
 - [STALL](https://github.com/OmerBenHayun/STALL), Ben Hayun et al., spatial-temporal
   reference scoring, adapted in detector/stall_score.py. CC BY-NC 4.0:
   detector/licenses/STALL.txt. Calibration downloaded separately.

@@ -73,6 +73,6 @@ implied by the repository's general MIT license.
 
 A newly supplied, user-labeled real video received an AI-like flag (five positive
 frames, no padding). An approximate replay at the previous capture resolution also
-flagged it. See FALSE-POSITIVE-2026-11-16.md. The earlier small-set zero-false-flag
+flagged it. See FALSE-POSITIVE.md. The earlier small-set zero-false-flag
 observation is not a general reliability claim; a new false positive is confirmed
 against the supplied label. No threshold or label exception was added to hide it.

@@ -26,7 +26,7 @@ evaluate valid sequences from known real and AI videos, measure latency and fals
 flags, and document outcomes before considering a live model replacement.
 No accuracy promise follows from collecting denser frames.
 
-## Implemented STALL adapter (2026-11-11)
+## Implemented STALL adapter
 
 - `detector/stall_score.py`: spatial/temporal whitening, Gaussian likelihood,
   max-spatial/min-temporal aggregation, calibration percentiles and correct
@@ -86,7 +86,7 @@ Passing checks does not verify labels, detect scene cuts, establish independent
 source videos, or prove model accuracy. No network or model weights are needed.
 The original six-frame exports cannot substitute for dense motion sequences.
 
-## Pending: original-backbone parity (2026-11-11)
+## Pending: original-backbone parity
 
 Not yet run. The original Meta ViT-L/16 checkpoint is not on disk; only the
 source code (`.models/dinov3-source`, commit 6876159) is. Download it through
@@ -100,10 +100,10 @@ HF_HUB_OFFLINE=1 /opt/anaconda3/bin/python3 detector/compare_stall.py captures/<
   --device mps --batch-size 4 --output captures/<motion>-original.json
 ```
 
-This compares final scores only, not embeddings. See `STALL-CUTS-2026-11-11.md`
+This compares final scores only, not embeddings. See `STALL-CUTS.md`
 for why scene cuts should be excluded before interpreting either backend.
 
-## Opt-in extension experiment (2026-11-12)
+## Opt-in extension experiment
 
 `Start-Motion-Experiment.command` starts a separate loopback service on port 8768,
 using a cached DINOv3 model and MPS when available. The existing still-image service
@@ -120,7 +120,7 @@ If the service is unavailable, captured frames remain exportable. Closing or cle
 the popup aborts its request; already-started model computation can finish locally.
 Use Reload in chrome://extensions after updating installed extension files.
 
-## Longer capture and disclosed section selection (2026-11-16)
+## Longer capture and disclosed section selection
 
 New motion captures use schema 3 with 32 timestamped frames (about four seconds).
 The service scans consecutive 16-frame windows in chronological order and uses

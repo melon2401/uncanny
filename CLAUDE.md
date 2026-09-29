@@ -11,7 +11,7 @@ evaluation history and next steps; it is not a full chat transcript.
 - `docs/PROJECT-HANDOFF.md`: conversation context and priority order.
 
 - `README.md`, `docs/ROADMAP.md`: product scope and status.
-- `detector/EVALUATION.md`, `docs/BENCHMARK-2026-11-11.md`: still-image
+- `detector/EVALUATION.md`, `docs/BENCHMARK.md`: still-image
   detector results (no candidate promoted).
 - `docs/MOTION-NEXT.md`, `docs/STALL-*.md`: current research on offline
   motion scoring with STALL + DINOv3. Not enabled in the extension.
