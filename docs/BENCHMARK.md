@@ -1,4 +1,4 @@
-# First held-out video comparison — November 11, 2026
+# First held-out video comparison
 
 Nine newly supplied YouTube Shorts: four user-labeled AI, five user-labeled real.
 All contain six distinct captured JPEGs with advancing playback timestamps.

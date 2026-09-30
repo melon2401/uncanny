@@ -1,5 +1,7 @@
 # First trained classifier: completed, not promoted
 
+[Report data](reports/dinov3-linear-v1.json)
+
 We trained an Uncanny-specific logistic classifier on frozen DINOv3 features.
 It reduced false alarms on the controlled public test but missed substantially
 more generated videos. It also underperformed the existing detector on the saved

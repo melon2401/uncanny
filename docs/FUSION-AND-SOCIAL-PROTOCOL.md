@@ -60,7 +60,7 @@ to eligible creator counts and matched-resolution availability.
 The new research gate is at least 80% AI recall, no more than 5% real false flags,
 and higher balanced flag accuracy than the current WaveRep policy on this new
 holdout, with at least 50 clips and 20 independent creators in each class. This
-minimum sample-size guard was added on 2026-11-24, before any SLOP data access.
+minimum sample-size guard was added before any SLOP data access.
 Also review creator counts, per-platform behavior, bitrate/codec
 confounding and all saved regressions before any personal research-mode switch.
 This gate is not a production accuracy guarantee; licensing remains research-only,

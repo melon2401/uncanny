@@ -53,7 +53,7 @@ When this was scored, "Looks real" was two answers: "No strong AI signs" below â
 
 ## First live check on AI Shorts
 
-On 26 December I ran 1.4 in Chrome on 10 YouTube Shorts I judged to be AI, 7 of them labelled as AI by YouTube. This used the videos as YouTube serves them, not copies made for a test.
+I ran 1.4 in Chrome on 10 YouTube Shorts I judged to be AI, 7 of them labelled as AI by YouTube. This used the videos as YouTube serves them, not copies made for a test.
 
 - **Caught:** 8 of 10 (95% interval 49-94%).
 - **Missed:** 2. One scored -6.4, as low as most real video. The other scored -1.8 and looks mixed: its first two frames read as AI and its last two as filmed.

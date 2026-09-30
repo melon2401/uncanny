@@ -1,5 +1,4 @@
 {
- "date": "2026-12-24",
  "policy": "signal-mean-v2",
  "rule": "mean of six frame signals: above 2.0 is AI, below -4.0 is no strong signs, otherwise unsure",
  "frames": "captured in Chrome from clips re-encoded as H.264 crf 28, 2 Mbit/s cap, long side up to 1280",

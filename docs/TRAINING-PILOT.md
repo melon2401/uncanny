@@ -1,6 +1,6 @@
 # Frozen DINOv3 training pilot
 
-Plan written on 2026-11-16, before test-set inference. This experiment trains a
+Plan written before test-set inference. This experiment trains a
 small supervised classifier, rather than changing thresholds on user failures.
 The feature extractor is frozen: this is **not** foundation-model training.
 

@@ -1,5 +1,7 @@
 # Uncanny
 
+**Project timeline.** Development began in late January 2026, continued occasionally in February and March, and peaked in June through August. The main build wrapped up in September. Model training and testing ran alongside development.
+
 A Chrome extension that checks the video you're watching for signs that it was made by AI. It runs on your own computer: no server, no account, no uploads.
 
 **[Try it in your browser](https://melon2401.github.io/uncanny/)** · [Test results](docs/SHORTS-TEST.md)

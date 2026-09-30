@@ -1,5 +1,7 @@
 # Combined classifier: rejected after social-video regression
 
+[Report data](reports/fusion-v1.json)
+
 The trained combination improved the controlled development comparison but
 missed eight of ten user-labeled AI sources. It is **not deployed**. The main app
 continues using WaveRep; neither candidate has established reliable social-video
@@ -44,7 +46,7 @@ usable; classification quality remains the limiting issue.
 
 ## Actual remaining dependency
 
-On 2026-11-24 the existing Hugging Face login was valid with a read token, but SLOP
+The existing Hugging Face login was valid with a read token, but SLOP
 returned HTTP 403/GatedRepoError. No gated manifest or videos were downloaded.
 The user has been asked whether the web page shows pending, approved or unsubmitted.
 Do not infer approval from their DINOv3 access or silently change accounts.

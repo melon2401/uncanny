@@ -28,7 +28,7 @@ its provenance; excluding cuts does not establish robustness to animation.
 Future promotion requires new source-separated evaluation, explicit supported
 media types, false-positive/miss/abstention measurement and uncertainty reporting.
 
-## Local development run, 2026-11-12
+## Local development run
 
 13 exports: 2 duplicates, 5 screened out, 6 scored (4 real, 2 AI).
 All 8 real/AI pair comparisons in the scored subset were ordered correctly.

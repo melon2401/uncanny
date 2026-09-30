@@ -1,6 +1,6 @@
 # Public test of full-frame scoring
 
-Evaluated on 25 December 2026.
+[Report data](reports/public-test-full-frame.json)
 
 ## Why there is a second test
 

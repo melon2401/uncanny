@@ -189,7 +189,7 @@ reports; rerun relevant checks rather than repeating stale counts. Run git diff
 Check installed-extension synchronization and GitHub push state separately from
 local commits. Explain what was implemented, tested and still uncertain.
 
-## Parity result confirmed on 2026-11-12
+## Parity result confirmed
 
 The temporary script still existed on this Mac and was copied into
 `detector/verify_dinov3_parity.py`. Its same-weights CPU comparison completed with

@@ -2,7 +2,7 @@
 
 Uncanny against [an open benchmark](https://huggingface.co/datasets/wasitaigeneratedcom/frontier-image-video-bench-2026-10) of 101 AI clips from 12 current generators and 100 real ones. Each clip comes twice: the original file, and a copy compressed the way a messaging app would.
 
-> **Updated 26 December:** the tables below are for 1.2.1. Since 1.3.1 the red cutoff is lower, which gives 88 of 101 AI caught and 2 of 100 real flagged on originals, and 5 of 101 and 0 of 100 on messenger copies. This set helped choose that cutoff, so those numbers are slightly optimistic. The clean test is [the Shorts test](SHORTS-TEST.md).
+> **Version note:** the tables below are for 1.2.1. Since 1.3.1 the red cutoff is lower, which gives 88 of 101 AI caught and 2 of 100 real flagged on originals, and 5 of 101 and 0 of 100 on messenger copies. This set helped choose that cutoff, so those numbers are slightly optimistic. The clean test is [the Shorts test](SHORTS-TEST.md).
 
 | Uncanny said | AI | Real | AI, messenger copy | Real, messenger copy |
 | --- | ---: | ---: | ---: | ---: |

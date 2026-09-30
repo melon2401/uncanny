@@ -20,8 +20,7 @@ Tests cover preserved dimensions, unchanged motion limits and no source upscalin
 Old exports cannot recover lost detail. No higher-resolution detection accuracy
 claim is established; fresh captures are needed to measure that effect. Source
 quality, cropping, model generalization and screenshot overlays remain limitations.
-The newest saved export during this investigation was from November 12; the user's
-latest reported November 16 failure was not available as a saved sample.
+The latest failure the user reported had no saved sample.
 
 Diagnostic: detector/inspect_padding.py, using local cached results and captures.
 Private per-frame findings are in ignored captures/padding-ablation.json.

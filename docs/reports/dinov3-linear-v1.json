@@ -1,5 +1,4 @@
 {
-  "date": "2026-11-17",
   "decision": "Do not deploy: pilot target failed and saved-export detection regressed",
   "training_entries": 360,
   "unique_training_videos": 359,

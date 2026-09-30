@@ -1,6 +1,6 @@
 # Public test of center-frame scoring
 
-Evaluated on 24 December 2026.
+[Report data](reports/public-test-center-frame.json)
 
 ## Result
 

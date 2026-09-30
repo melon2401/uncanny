@@ -52,7 +52,7 @@ preprocessing helps. If not, compare a different detector or multi-region sampli
 on the same development set, then confirm on held-out videos. Do not average
 unvalidated models or take maximum frame scores just to increase AI detections.
 
-## Product references reviewed (2026-11-06)
+## Product references reviewed
 
 - [Hive](https://hivemoderation.com/ai-generated-content-detection) offers
   image/video/audio detection APIs and an extension. It is a candidate external

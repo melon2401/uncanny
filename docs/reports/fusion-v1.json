@@ -1,5 +1,4 @@
 {
-  "date": "2026-11-24",
   "decision": "Rejected for live use: saved-export AI detection regressed from 7/10 to 2/10",
   "development": {
     "evaluation": "consumed_deepaction_test_now_development_not_independent",
